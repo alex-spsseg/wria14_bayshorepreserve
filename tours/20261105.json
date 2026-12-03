@@ -2,547 +2,673 @@
   "name": "CLT Bayshore Preserve Site Visit (+3ft tide)",
   "sites": [
     {
-      "site_id": "img_20261105_124813_00_317",
+      "site_id": "dji_20261105110721_0018_d",
       "display_name": "Stop 1",
+      "lat": 47.245444750000004,
+      "lng": -123.04240563888888,
+      "platform": "aerial",
+      "alt": 122.25,
+      "rel_alt": 131.75
+    },
+    {
+      "site_id": "dji_20261105110831_0019_d",
+      "display_name": "Stop 2",
+      "lat": 47.24406311111111,
+      "lng": -123.04314905555556,
+      "platform": "aerial",
+      "alt": 40.99,
+      "rel_alt": 50.49
+    },
+    {
+      "site_id": "dji_20261105111000_0020_d",
+      "display_name": "Stop 3",
+      "lat": 47.24344602777778,
+      "lng": -123.04013819444444,
+      "platform": "aerial",
+      "alt": 30.38,
+      "rel_alt": 39.88
+    },
+    {
+      "site_id": "dji_20261105111115_0021_d",
+      "display_name": "Stop 4",
+      "lat": 47.245264750000004,
+      "lng": -123.03756041666666,
+      "platform": "aerial",
+      "alt": 30.16,
+      "rel_alt": 39.65
+    },
+    {
+      "site_id": "dji_20261105111223_0022_d",
+      "display_name": "Stop 5",
+      "lat": 47.24695672222222,
+      "lng": -123.03925983333333,
+      "platform": "aerial",
+      "alt": 30.05,
+      "rel_alt": 39.55
+    },
+    {
+      "site_id": "dji_20261105111337_0023_d",
+      "display_name": "Stop 6",
+      "lat": 47.24774608333333,
+      "lng": -123.03870877777777,
+      "platform": "aerial",
+      "alt": 12.54,
+      "rel_alt": 22.04
+    },
+    {
+      "site_id": "dji_20261105111509_0024_d",
+      "display_name": "Stop 7",
+      "lat": 47.24769772222222,
+      "lng": -123.0405883611111,
+      "platform": "aerial",
+      "alt": 120.82,
+      "rel_alt": 130.31
+    },
+    {
+      "site_id": "dji_20261105111624_0025_d",
+      "display_name": "Stop 8",
+      "lat": 47.24755586111111,
+      "lng": -123.0420125,
+      "platform": "aerial",
+      "alt": 37.02,
+      "rel_alt": 46.52
+    },
+    {
+      "site_id": "dji_20261105111751_0026_d",
+      "display_name": "Stop 9",
+      "lat": 47.24517222222222,
+      "lng": -123.04187525,
+      "platform": "aerial",
+      "alt": 9.27,
+      "rel_alt": 18.77
+    },
+    {
+      "site_id": "dji_20261105111937_0027_d",
+      "display_name": "Stop 10",
+      "lat": 47.24676086111111,
+      "lng": -123.04370888888889,
+      "platform": "aerial",
+      "alt": 48.38,
+      "rel_alt": 57.88
+    },
+    {
+      "site_id": "dji_20261105112051_0028_d",
+      "display_name": "Stop 11",
+      "lat": 47.24716763888889,
+      "lng": -123.04329233333333,
+      "platform": "aerial",
+      "alt": 42.26,
+      "rel_alt": 51.75
+    },
+    {
+      "site_id": "dji_20261105112159_0029_d",
+      "display_name": "Stop 12",
+      "lat": 47.24562088888889,
+      "lng": -123.04392052777777,
+      "platform": "aerial",
+      "alt": 45.92,
+      "rel_alt": 55.42
+    },
+    {
+      "site_id": "dji_20261105112322_0030_d",
+      "display_name": "Stop 13",
+      "lat": 47.244692916666665,
+      "lng": -123.04081772222222,
+      "platform": "aerial",
+      "alt": 30.33,
+      "rel_alt": 39.83
+    },
+    {
+      "site_id": "dji_20261105112832_0039_d",
+      "display_name": "Stop 14",
+      "lat": 47.248520722222224,
+      "lng": -123.04362377777778,
+      "platform": "aerial",
+      "alt": 44.86,
+      "rel_alt": 54.35
+    },
+    {
+      "site_id": "img_20261105_124813_00_317",
+      "display_name": "Stop 15",
       "lat": 47.2486114187277,
       "lng": -123.0437709019304,
       "alt": -8.63
     },
     {
       "site_id": "img_20261105_124856_00_318",
-      "display_name": "Stop 2",
+      "display_name": "Stop 16",
       "lat": 47.248295661210705,
       "lng": -123.04351152044562,
       "alt": -10.22
     },
     {
       "site_id": "img_20261105_124938_00_319",
-      "display_name": "Stop 3",
+      "display_name": "Stop 17",
       "lat": 47.24806239063867,
       "lng": -123.04366662135219,
       "alt": -11.42
     },
     {
       "site_id": "img_20261105_125029_00_320",
-      "display_name": "Stop 4",
+      "display_name": "Stop 18",
       "lat": 47.24788664063424,
       "lng": -123.044096493784,
       "alt": -12.75
     },
     {
       "site_id": "img_20261105_125046_00_321",
-      "display_name": "Stop 5",
+      "display_name": "Stop 19",
       "lat": 47.24796163194445,
       "lng": -123.04398907143408,
       "alt": -12.33
     },
     {
       "site_id": "img_20261105_125120_00_322",
-      "display_name": "Stop 6",
+      "display_name": "Stop 20",
       "lat": 47.24790584471136,
       "lng": -123.04443151543644,
       "alt": -13.01
     },
     {
       "site_id": "img_20261105_125229_00_323",
-      "display_name": "Stop 7",
+      "display_name": "Stop 21",
       "lat": 47.247780692549846,
       "lng": -123.0441583023544,
       "alt": -13.25
     },
     {
       "site_id": "img_20261105_125400_00_325",
-      "display_name": "Stop 8",
+      "display_name": "Stop 22",
       "lat": 47.24754133485021,
       "lng": -123.0441369310487,
       "alt": -13.37
     },
     {
       "site_id": "img_20261105_125441_00_326",
-      "display_name": "Stop 9",
+      "display_name": "Stop 23",
       "lat": 47.24717856899257,
       "lng": -123.04416519147932,
       "alt": -12.01
     },
     {
       "site_id": "img_20261105_125543_00_327",
-      "display_name": "Stop 10",
+      "display_name": "Stop 24",
       "lat": 47.24654163114521,
       "lng": -123.04391966310334,
       "alt": -10.88
     },
     {
       "site_id": "img_20261105_125718_00_328",
-      "display_name": "Stop 11",
+      "display_name": "Stop 25",
       "lat": 47.24656270117163,
       "lng": -123.04341285038029,
       "alt": -16.22
     },
     {
       "site_id": "img_20261105_125812_00_329",
-      "display_name": "Stop 12",
+      "display_name": "Stop 26",
       "lat": 47.246094163107585,
       "lng": -123.04344414495358,
       "alt": -13.22
     },
     {
       "site_id": "img_20261105_125918_00_330",
-      "display_name": "Stop 13",
+      "display_name": "Stop 27",
       "lat": 47.24603338206628,
       "lng": -123.0428913235945,
       "alt": -17.12
     },
     {
       "site_id": "img_20261105_125935_00_331",
-      "display_name": "Stop 14",
+      "display_name": "Stop 28",
       "lat": 47.24603683019419,
       "lng": -123.0428938173526,
       "alt": -17.66
     },
     {
       "site_id": "img_20261105_130034_00_332",
-      "display_name": "Stop 15",
+      "display_name": "Stop 29",
       "lat": 47.245593639728035,
       "lng": -123.04345326997058,
       "alt": -15.27
     },
     {
       "site_id": "img_20261105_130328_00_333",
-      "display_name": "Stop 16",
+      "display_name": "Stop 30",
       "lat": 47.24753868645974,
       "lng": -123.04398507244255,
       "alt": -13.78
     },
     {
       "site_id": "img_20261105_130344_00_334",
-      "display_name": "Stop 17",
+      "display_name": "Stop 31",
       "lat": 47.24760901739947,
       "lng": -123.04389959812754,
       "alt": -13.92
     },
     {
       "site_id": "img_20261105_130436_00_335",
-      "display_name": "Stop 18",
+      "display_name": "Stop 32",
       "lat": 47.247963703165375,
       "lng": -123.04399274260687,
       "alt": -12.28
     },
     {
       "site_id": "img_20261105_130512_00_336",
-      "display_name": "Stop 19",
+      "display_name": "Stop 33",
       "lat": 47.24772710487445,
       "lng": -123.04353360061091,
       "alt": -13.15
     },
     {
       "site_id": "img_20261105_130546_00_337",
-      "display_name": "Stop 20",
+      "display_name": "Stop 34",
       "lat": 47.24798760803915,
       "lng": -123.04327830142076,
       "alt": -11.29
     },
     {
       "site_id": "img_20261105_130635_00_338",
-      "display_name": "Stop 21",
+      "display_name": "Stop 35",
       "lat": 47.24758242977617,
       "lng": -123.04320896820427,
       "alt": -13.62
     },
     {
       "site_id": "img_20261105_130840_00_339",
-      "display_name": "Stop 22",
+      "display_name": "Stop 36",
       "lat": 47.24713088939279,
       "lng": -123.0429767397155,
       "alt": -14.34
     },
     {
       "site_id": "img_20261105_130927_00_340",
-      "display_name": "Stop 23",
+      "display_name": "Stop 37",
       "lat": 47.246638849984436,
       "lng": -123.04276200038248,
       "alt": -14.97
     },
     {
       "site_id": "img_20261105_131000_00_341",
-      "display_name": "Stop 24",
+      "display_name": "Stop 38",
       "lat": 47.24637109187109,
       "lng": -123.04280885471898,
       "alt": -15.42
     },
     {
       "site_id": "img_20261105_131041_00_342",
-      "display_name": "Stop 25",
+      "display_name": "Stop 39",
       "lat": 47.24625781407542,
       "lng": -123.04233543677307,
       "alt": -15.61
     },
     {
       "site_id": "img_20261105_131116_00_343",
-      "display_name": "Stop 26",
+      "display_name": "Stop 40",
       "lat": 47.24606677427069,
       "lng": -123.04193983402489,
       "alt": -14.44
     },
     {
       "site_id": "img_20261105_131211_00_344",
-      "display_name": "Stop 27",
+      "display_name": "Stop 41",
       "lat": 47.24549620407901,
       "lng": -123.04169202151607,
       "alt": -15.23
     },
     {
       "site_id": "img_20261105_131252_00_345",
-      "display_name": "Stop 28",
+      "display_name": "Stop 42",
       "lat": 47.24534157481879,
       "lng": -123.04193401161119,
       "alt": -17.42
     },
     {
       "site_id": "img_20261105_131345_00_346",
-      "display_name": "Stop 29",
+      "display_name": "Stop 43",
       "lat": 47.24527506895193,
       "lng": -123.04151145365017,
       "alt": -15.38
     },
     {
       "site_id": "img_20261105_131445_00_347",
-      "display_name": "Stop 30",
+      "display_name": "Stop 44",
       "lat": 47.24469083208769,
       "lng": -123.04167156109756,
       "alt": -16.61
     },
     {
       "site_id": "img_20261105_131519_00_348",
-      "display_name": "Stop 31",
+      "display_name": "Stop 45",
       "lat": 47.24473232498172,
       "lng": -123.04192681860414,
       "alt": -18.3
     },
     {
       "site_id": "img_20261105_131618_00_349",
-      "display_name": "Stop 32",
+      "display_name": "Stop 46",
       "lat": 47.24448318195905,
       "lng": -123.04207625965829,
       "alt": -16.96
     },
     {
       "site_id": "img_20261105_131712_00_350",
-      "display_name": "Stop 33",
+      "display_name": "Stop 47",
       "lat": 47.244136176127704,
       "lng": -123.04255930966161,
       "alt": -17.11
     },
     {
       "site_id": "img_20261105_131850_00_351",
-      "display_name": "Stop 34",
+      "display_name": "Stop 48",
       "lat": 47.244216438660885,
       "lng": -123.04235863753105,
       "alt": -17.27
     },
     {
       "site_id": "img_20261105_131930_00_352",
-      "display_name": "Stop 35",
+      "display_name": "Stop 49",
       "lat": 47.24438484235374,
       "lng": -123.04201734006733,
       "alt": -16.68
     },
     {
       "site_id": "img_20261105_131953_00_353",
-      "display_name": "Stop 36",
+      "display_name": "Stop 50",
       "lat": 47.24453328133126,
       "lng": -123.04185245051086,
       "alt": -16.62
     },
     {
       "site_id": "img_20261105_132029_00_354",
-      "display_name": "Stop 37",
+      "display_name": "Stop 51",
       "lat": 47.24470535219079,
       "lng": -123.04158460421205,
       "alt": -15.92
     },
     {
       "site_id": "img_20261105_132106_00_355",
-      "display_name": "Stop 38",
+      "display_name": "Stop 52",
       "lat": 47.24507484714316,
       "lng": -123.04145801815432,
       "alt": -15.72
     },
     {
       "site_id": "img_20261105_132257_00_356",
-      "display_name": "Stop 39",
+      "display_name": "Stop 53",
       "lat": 47.24547207524986,
       "lng": -123.04113024534239,
       "alt": -15.32
     },
     {
       "site_id": "img_20261105_132405_00_357",
-      "display_name": "Stop 40",
+      "display_name": "Stop 54",
       "lat": 47.24599654183536,
       "lng": -123.04076999914987,
       "alt": -14.75
     },
     {
       "site_id": "img_20261105_132530_00_358",
-      "display_name": "Stop 41",
+      "display_name": "Stop 55",
       "lat": 47.24698001331941,
       "lng": -123.04029608573693,
       "alt": -15.45
     },
     {
       "site_id": "img_20261105_132600_00_359",
-      "display_name": "Stop 42",
+      "display_name": "Stop 56",
       "lat": 47.24718293492696,
       "lng": -123.04014515051763,
       "alt": -15.72
     },
     {
       "site_id": "img_20261105_132657_00_360",
-      "display_name": "Stop 43",
+      "display_name": "Stop 57",
       "lat": 47.24759396979131,
       "lng": -123.03978672240201,
       "alt": -14.39
     },
     {
       "site_id": "img_20261105_132732_00_361",
-      "display_name": "Stop 44",
+      "display_name": "Stop 58",
       "lat": 47.24795403050109,
       "lng": -123.03960782507217,
       "alt": -16.02
     },
     {
       "site_id": "img_20261105_132810_00_362",
-      "display_name": "Stop 45",
+      "display_name": "Stop 59",
       "lat": 47.24792700945626,
       "lng": -123.03912625655411,
       "alt": -15.87
     },
     {
       "site_id": "img_20261105_132853_00_363",
-      "display_name": "Stop 46",
+      "display_name": "Stop 60",
       "lat": 47.24785816362987,
       "lng": -123.03861218056963,
       "alt": -16.54
     },
     {
       "site_id": "img_20261105_132937_00_364",
-      "display_name": "Stop 47",
+      "display_name": "Stop 61",
       "lat": 47.2479993414244,
       "lng": -123.03796135065413,
       "alt": -16.68
     },
     {
       "site_id": "img_20261105_133004_00_365",
-      "display_name": "Stop 48",
+      "display_name": "Stop 62",
       "lat": 47.24810333183251,
       "lng": -123.03777334064155,
       "alt": -17.96
     },
     {
       "site_id": "img_20261105_133132_00_366",
-      "display_name": "Stop 49",
+      "display_name": "Stop 63",
       "lat": 47.248544115342426,
       "lng": -123.03819812555508,
       "alt": -16.59
     },
     {
       "site_id": "img_20261105_133238_00_367",
-      "display_name": "Stop 50",
+      "display_name": "Stop 64",
       "lat": 47.24895994957331,
       "lng": -123.03864588539064,
       "alt": -15.72
     },
     {
       "site_id": "img_20261105_133307_00_368",
-      "display_name": "Stop 51",
+      "display_name": "Stop 65",
       "lat": 47.249118901873494,
       "lng": -123.03888185908251,
       "alt": -16.05
     },
     {
       "site_id": "img_20261105_133335_00_369",
-      "display_name": "Stop 52",
+      "display_name": "Stop 66",
       "lat": 47.24933903745635,
       "lng": -123.03908342765516,
       "alt": -16.71
     },
     {
       "site_id": "img_20261105_133428_00_370",
-      "display_name": "Stop 53",
+      "display_name": "Stop 67",
       "lat": 47.24885577353007,
       "lng": -123.03897969374168,
       "alt": -14.75
     },
     {
       "site_id": "img_20261105_133504_00_371",
-      "display_name": "Stop 54",
+      "display_name": "Stop 68",
       "lat": 47.248624033301766,
       "lng": -123.0392152313116,
       "alt": -14.53
     },
     {
       "site_id": "img_20261105_133544_00_372",
-      "display_name": "Stop 55",
+      "display_name": "Stop 69",
       "lat": 47.24830365736285,
       "lng": -123.03945728341732,
       "alt": -14.28
     },
     {
       "site_id": "img_20261105_133717_00_373",
-      "display_name": "Stop 56",
+      "display_name": "Stop 70",
       "lat": 47.24861169900059,
       "lng": -123.03987951255269,
       "alt": -14.09
     },
     {
       "site_id": "img_20261105_133730_00_374",
-      "display_name": "Stop 57",
+      "display_name": "Stop 71",
       "lat": 47.248622618794705,
       "lng": -123.03975241082095,
       "alt": -14.11
     },
     {
       "site_id": "img_20261105_133835_00_375",
-      "display_name": "Stop 58",
+      "display_name": "Stop 72",
       "lat": 47.2485478520018,
       "lng": -123.04089281842818,
       "alt": -12.95
     },
     {
       "site_id": "img_20261105_133921_00_376",
-      "display_name": "Stop 59",
+      "display_name": "Stop 73",
       "lat": 47.248500879043604,
       "lng": -123.04166406017278,
       "alt": -12.15
     },
     {
       "site_id": "img_20261105_134024_00_377",
-      "display_name": "Stop 60",
+      "display_name": "Stop 74",
       "lat": 47.24848028437408,
       "lng": -123.04273365748244,
       "alt": -10.81
     },
     {
       "site_id": "img_20261105_134053_00_378",
-      "display_name": "Stop 61",
+      "display_name": "Stop 75",
       "lat": 47.2481798696845,
       "lng": -123.04282086025988,
       "alt": -11.5
     },
     {
       "site_id": "img_20261105_134125_00_379",
-      "display_name": "Stop 62",
+      "display_name": "Stop 76",
       "lat": 47.24796212671719,
       "lng": -123.04247400248671,
       "alt": -11.84
     },
     {
       "site_id": "img_20261105_134217_00_380",
-      "display_name": "Stop 63",
+      "display_name": "Stop 77",
       "lat": 47.24737379972565,
       "lng": -123.04224534397568,
       "alt": -12.31
     },
     {
       "site_id": "img_20261105_134305_00_381",
-      "display_name": "Stop 64",
+      "display_name": "Stop 78",
       "lat": 47.24712385019711,
       "lng": -123.04221378214676,
       "alt": -13.14
     },
     {
       "site_id": "img_20261105_134338_00_382",
-      "display_name": "Stop 65",
+      "display_name": "Stop 79",
       "lat": 47.24672747055811,
       "lng": -123.04205469176213,
       "alt": -13.04
     },
     {
       "site_id": "img_20261105_134428_00_383",
-      "display_name": "Stop 66",
+      "display_name": "Stop 80",
       "lat": 47.246137523741695,
       "lng": -123.04195645768166,
       "alt": -14.47
     },
     {
       "site_id": "img_20261105_134856_00_384",
-      "display_name": "Stop 67",
+      "display_name": "Stop 81",
       "lat": 47.248035410282604,
       "lng": -123.04450797762973,
       "alt": -11.97
     },
     {
       "site_id": "img_20261105_134923_00_385",
-      "display_name": "Stop 68",
+      "display_name": "Stop 82",
       "lat": 47.24816007240755,
       "lng": -123.04473343245539,
       "alt": -12.07
     },
     {
       "site_id": "img_20261105_134941_00_386",
-      "display_name": "Stop 69",
+      "display_name": "Stop 83",
       "lat": 47.248122699691635,
       "lng": -123.04489088012744,
       "alt": -9.88
     },
     {
       "site_id": "img_20261105_135124_00_388",
-      "display_name": "Stop 70",
+      "display_name": "Stop 84",
       "lat": 47.2482548463357,
       "lng": -123.0446864683807,
       "alt": -8.52
     },
     {
       "site_id": "img_20261105_135148_00_389",
-      "display_name": "Stop 71",
+      "display_name": "Stop 85",
       "lat": 47.2483823491771,
       "lng": -123.0444487140848,
       "alt": -9.02
     },
     {
       "site_id": "img_20261105_135219_00_390",
-      "display_name": "Stop 72",
+      "display_name": "Stop 86",
       "lat": 47.248345712022186,
       "lng": -123.04391834887454,
       "alt": -9.15
     },
     {
       "site_id": "img_20261105_135247_00_391",
-      "display_name": "Stop 73",
+      "display_name": "Stop 87",
       "lat": 47.24831490327907,
       "lng": -123.04350196962314,
       "alt": -10.24
     },
     {
       "site_id": "img_20261105_135313_00_392",
-      "display_name": "Stop 74",
+      "display_name": "Stop 88",
       "lat": 47.24851006634638,
       "lng": -123.04333131394722,
       "alt": -9.7
     },
     {
       "site_id": "img_20261105_135407_00_393",
-      "display_name": "Stop 75",
+      "display_name": "Stop 89",
       "lat": 47.24902646974886,
       "lng": -123.0431121421908,
       "alt": -9.71
     },
     {
       "site_id": "img_20261105_135500_00_394",
-      "display_name": "Stop 76",
+      "display_name": "Stop 90",
       "lat": 47.24910346654556,
       "lng": -123.04396129929634,
       "alt": -8.75
     },
     {
       "site_id": "img_20261105_135547_00_395",
-      "display_name": "Stop 77",
+      "display_name": "Stop 91",
       "lat": 47.24862146876325,
       "lng": -123.043776816609,
       "alt": -8.61
     },
     {
       "site_id": "img_20261105_135601_00_396",
-      "display_name": "Stop 78",
+      "display_name": "Stop 92",
       "lat": 47.248634119812586,
       "lng": -123.04380396971557,
       "alt": -8.59
@@ -550,7 +676,15 @@
   ],
   "basemap_type": "xyz_tile",
   "basemap_url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
-  "overlays": [],
+  "overlays": [
+    {
+      "label": "Ortho",
+      "url": "https://tiles.arcgis.com/tiles/rUJuK7WrNZcIQrYU/arcgis/rest/services/CLT_BayshorePreserve_20261105_ortho/MapServer/tile/{z}/{y}/{x}",
+      "opacity": 1.0,
+      "default_on": true,
+      "type": "tile"
+    }
+  ],
   "forward_label": "",
   "backward_label": "",
   "field_visit_date": "2026-11-05"

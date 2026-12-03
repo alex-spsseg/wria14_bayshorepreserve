@@ -6,4 +6,4 @@ Live site: [All tours](https://alex-spsseg.github.io/wria14_bayshorepreserve/tou
 
 ## Tours
 
-- [CLT Bayshore Preserve Site Visit (+3ft tide)](https://alex-spsseg.github.io/wria14_bayshorepreserve/index.html?tour=20261105) (visited 2026-11-05, 78 stops)
+- [CLT Bayshore Preserve Site Visit (+3ft tide)](https://alex-spsseg.github.io/wria14_bayshorepreserve/index.html?tour=20261105) (visited 2026-11-05, 92 stops)

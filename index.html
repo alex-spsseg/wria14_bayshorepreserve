@@ -1282,7 +1282,7 @@
 </head>
 <body>
 
-  <div id="build-timestamp">Built 2026-12-01 18:02:08</div>
+  <div id="build-timestamp">Built 2026-12-03 11:27:12</div>
 
   <div id="status-banner"></div>
 
@@ -1516,7 +1516,7 @@
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
-    let rawSiteId = urlParams.get('site') || urlParams.get('well') || 'img_20261105_124813_00_317';
+    let rawSiteId = urlParams.get('site') || urlParams.get('well') || 'dji_20261105110721_0018_d';
     const siteId = rawSiteId.trim().toLowerCase().replace(/[\s-]+/g, '_');
 
     const tourParam = urlParams.get('tour');
@@ -1602,8 +1602,7 @@
     // would only show up as a flash. It is for visitors on the internet.
     var onLocalPreviewHost = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
     // Heavy files (tiles, photos, PDFs) can live in a Cloudflare R2 bucket. A site's config.json then carries
-    // assets_base, the address of that site's folder in the bucket. Without it, or on the local preview where the
-    // files are on this computer, everything loads from tiles/<site>/ as before.
+    // assets_base, the address of that site's folder in the bucket. Without it, everything loads from tiles/<site>/ as before.
     var siteAssetBases = {};
     function noteAssets(sid, cfg) {
       if (cfg && typeof cfg.assets_base === 'string' && /^https?:\/\//i.test(cfg.assets_base)) {
@@ -1611,9 +1610,12 @@
       }
       return cfg;
     }
+    // On the local preview the heavy files are used from this computer only when asked for with ?local=1. Otherwise the
+    // bucket is used, because a repo cloned onto another computer does not have those files (git leaves them out).
+    var forceLocalAssets = /[?&]local=1(&|$)/.test(location.search);
     function siteAsset(sid, rel) {
       var b = siteAssetBases[sid];
-      return (b && !onLocalPreviewHost) ? b + rel : 'tiles/' + sid + '/' + rel;
+      return (b && !forceLocalAssets) ? b + rel : 'tiles/' + sid + '/' + rel;
     }
     // The soft copy stays up at least this long before the sharp one fades in, so a fast connection does not
     // turn the swap into a flicker.

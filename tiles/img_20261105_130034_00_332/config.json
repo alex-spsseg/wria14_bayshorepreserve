@@ -19,9 +19,10 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": null,
+  "heading_offset": 214.58775790819618,
   "overlays": [],
   "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/img_20261105_130034_00_332/",
   "alt_checked": true,
-  "alt": -15.27
+  "alt": -15.27,
+  "heading_confirmed": true
 }

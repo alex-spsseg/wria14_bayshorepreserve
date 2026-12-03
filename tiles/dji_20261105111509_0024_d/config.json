@@ -1,0 +1,37 @@
+{
+  "mode": "single",
+  "format": "raw",
+  "yaw_1": 0.0,
+  "pitch_1": 0.0,
+  "yaw_2": 0.0,
+  "pitch_2": 0.0,
+  "lat": 47.24769772222222,
+  "lng": -123.0405883611111,
+  "label_1": "DJI_20261105111509_0024_D (2026/11/05)",
+  "label_2": "",
+  "autorotate": false,
+  "hotspots_1": [],
+  "hotspots_2": [],
+  "levels_1": [],
+  "levels_2": [],
+  "pin_style": "dot",
+  "basemap_type": "xyz_tile",
+  "basemap_url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+  "mobile_1": 5000,
+  "mobile_2": 0,
+  "heading_offset": 146.2,
+  "overlays": [
+    {
+      "label": "Ortho",
+      "url": "https://tiles.arcgis.com/tiles/rUJuK7WrNZcIQrYU/arcgis/rest/services/CLT_BayshorePreserve_20261105_ortho/MapServer/tile/{z}/{y}/{x}",
+      "opacity": 1.0,
+      "default_on": true,
+      "type": "tile"
+    }
+  ],
+  "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/dji_20261105111509_0024_d/",
+  "platform": "aerial",
+  "alt_checked": true,
+  "alt": 120.82,
+  "rel_alt": 130.31
+}
