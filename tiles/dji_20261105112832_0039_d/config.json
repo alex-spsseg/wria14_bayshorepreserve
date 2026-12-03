@@ -10,7 +10,41 @@
   "label_1": "DJI_20261105112832_0039_D (2026/11/05)",
   "label_2": "",
   "autorotate": false,
-  "hotspots_1": [],
+  "hotspots_1": [
+    {
+      "yaw": 0.18053475476972236,
+      "pitch": 0.0,
+      "title": "Stop 15 \u00b7 49 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_124813_00_317",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 2.638453114288349,
+      "pitch": 0.0,
+      "title": "Stop 88 \u00b7 73 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_135313_00_392",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 3.773621713252182,
+      "pitch": 0.0,
+      "title": "Stop 87 \u00b7 81 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_135247_00_391",
+      "link_icon": "ground"
+    }
+  ],
   "hotspots_2": [],
   "levels_1": [],
   "levels_2": [],

@@ -10,7 +10,52 @@
   "label_1": "DJI_20261105111337_0023_D (2026/11/05)",
   "label_2": "",
   "autorotate": false,
-  "hotspots_1": [],
+  "hotspots_1": [
+    {
+      "yaw": 0.0808067450884987,
+      "pitch": 0.0,
+      "title": "Stop 60 \u00b7 47 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_132853_00_363",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 4.832033895607339,
+      "pitch": 0.0,
+      "title": "Stop 59 \u00b7 123 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_132810_00_362",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 0.6592711869594707,
+      "pitch": 0.0,
+      "title": "Stop 61 \u00b7 207 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_132937_00_364",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 3.1355943264530604,
+      "pitch": -0.17835796888772384,
+      "title": "Stop 5 \u00b7 319 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111223_0022_d",
+      "link_icon": "aerial"
+    }
+  ],
   "hotspots_2": [],
   "levels_1": [],
   "levels_2": [],
