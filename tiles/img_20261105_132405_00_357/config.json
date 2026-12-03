@@ -10,7 +10,85 @@
   "label_1": "IMG_20261105_132405_00_357 (2026/11/05)",
   "label_2": "",
   "autorotate": false,
-  "hotspots_1": [],
+  "hotspots_1": [
+    {
+      "yaw": 3.564732799418481,
+      "pitch": 0.0,
+      "title": "Stop 53 \u00b7 213 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_132257_00_356",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 4.796968892183359,
+      "pitch": 0.0,
+      "title": "Stop 40 \u00b7 291 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_131116_00_343",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 4.03440584434363,
+      "pitch": 0.0,
+      "title": "Stop 41 \u00b7 292 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_131211_00_344",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 4.247561126775547,
+      "pitch": -0.782226251234354,
+      "title": "Stop 1 \u00b7 452 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105110721_0018_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 0.0687174052225275,
+      "pitch": -0.6205963863251226,
+      "title": "Stop 7 \u00b7 622 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 3.8763936458183985,
+      "pitch": -0.1914236566066255,
+      "title": "Stop 9 \u00b7 407 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111751_0026_d",
+      "link_icon": "aerial"
+    },
+    {
+      "yaw": 3.1628035737244597,
+      "pitch": -0.30142094376918693,
+      "title": "Stop 13 \u00b7 476 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105112322_0030_d",
+      "link_icon": "aerial"
+    }
+  ],
   "hotspots_2": [],
   "levels_1": [],
   "levels_2": [],
@@ -19,9 +97,10 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": null,
+  "heading_offset": 0.2083259320651223,
   "overlays": [],
   "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/img_20261105_132405_00_357/",
   "alt_checked": true,
-  "alt": -14.75
+  "alt": -14.75,
+  "heading_confirmed": true
 }

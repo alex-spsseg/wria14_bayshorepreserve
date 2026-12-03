@@ -54,6 +54,28 @@
       "pin_style": "label_hover",
       "target": "dji_20261105112832_0039_d",
       "link_icon": "aerial"
+    },
+    {
+      "yaw": 5.507302754349304,
+      "pitch": -0.47585637802207836,
+      "title": "Stop 7 \u00b7 848 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 0.27747020794069066,
+      "pitch": -0.41637642446103346,
+      "title": "Stop 1 \u00b7 998 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105110721_0018_d",
+      "link_icon": "overview"
     }
   ],
   "hotspots_2": [],

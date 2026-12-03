@@ -23,6 +23,17 @@
       "link_icon": "ground"
     },
     {
+      "yaw": 1.370306885409114,
+      "pitch": 0.0,
+      "title": "Stop 32 \u00b7 88 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_130436_00_335",
+      "link_icon": "ground"
+    },
+    {
       "yaw": 3.784416813647016,
       "pitch": 0.0,
       "title": "Stop 16 \u00b7 93 ft",
@@ -45,6 +56,39 @@
       "link_icon": "ground"
     },
     {
+      "yaw": 2.8177297751200054,
+      "pitch": 0.0,
+      "title": "Stop 86 \u00b7 121 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_135219_00_390",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 5.103995144145371,
+      "pitch": -0.510989281356869,
+      "title": "Stop 7 \u00b7 774 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 6.185974429170639,
+      "pitch": -0.41156476894063526,
+      "title": "Stop 1 \u00b7 1005 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105110721_0018_d",
+      "link_icon": "overview"
+    },
+    {
       "yaw": 3.4238125976872342,
       "pitch": -0.8339256269994809,
       "title": "Stop 14 \u00b7 168 ft",
@@ -53,6 +97,39 @@
       "category": "link",
       "pin_style": "label_hover",
       "target": "dji_20261105112832_0039_d",
+      "link_icon": "aerial"
+    },
+    {
+      "yaw": 6.225351713500013,
+      "pitch": -0.47874862015509195,
+      "title": "Stop 11 \u00b7 339 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105112051_0028_d",
+      "link_icon": "aerial"
+    },
+    {
+      "yaw": 5.355001108226616,
+      "pitch": -0.3399196470717355,
+      "title": "Stop 8 \u00b7 449 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111624_0025_d",
+      "link_icon": "aerial"
+    },
+    {
+      "yaw": 0.24089273056291008,
+      "pitch": -0.39174942843175453,
+      "title": "Stop 10 \u00b7 475 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111937_0027_d",
       "link_icon": "aerial"
     }
   ],

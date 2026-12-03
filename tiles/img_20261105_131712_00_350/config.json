@@ -10,7 +10,85 @@
   "label_1": "IMG_20261105_131712_00_350 (2026/11/05)",
   "label_2": "",
   "autorotate": false,
-  "hotspots_1": [],
+  "hotspots_1": [
+    {
+      "yaw": 2.8192628675673364,
+      "pitch": 0.0,
+      "title": "Stop 48 \u00b7 58 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_131850_00_351",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 2.538020418876219,
+      "pitch": 0.0,
+      "title": "Stop 46 \u00b7 174 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_131618_00_349",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 1.8604338531494113,
+      "pitch": -0.7622415050503332,
+      "title": "Stop 1 \u00b7 479 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105110721_0018_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 2.14023096514433,
+      "pitch": -0.3151698110377017,
+      "title": "Stop 7 \u00b7 1388 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 0.029578803748654646,
+      "pitch": -0.9090576693404112,
+      "title": "Stop 2 \u00b7 148 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105110831_0019_d",
+      "link_icon": "aerial"
+    },
+    {
+      "yaw": 2.2022578557754984,
+      "pitch": -0.2059923657460657,
+      "title": "Stop 9 \u00b7 414 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111751_0026_d",
+      "link_icon": "aerial"
+    },
+    {
+      "yaw": 2.9115766844108597,
+      "pitch": -0.31555688606226734,
+      "title": "Stop 13 \u00b7 477 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105112322_0030_d",
+      "link_icon": "aerial"
+    }
+  ],
   "hotspots_2": [],
   "levels_1": [],
   "levels_2": [],
@@ -19,9 +97,10 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": null,
+  "heading_offset": 257.96302834377866,
   "overlays": [],
   "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/img_20261105_131712_00_350/",
   "alt_checked": true,
-  "alt": -17.11
+  "alt": -17.11,
+  "heading_confirmed": true
 }

@@ -10,7 +10,74 @@
   "label_1": "IMG_20261105_133730_00_374 (2026/11/05)",
   "label_2": "",
   "autorotate": false,
-  "hotspots_1": [],
+  "hotspots_1": [
+    {
+      "yaw": 1.564683753943577,
+      "pitch": 0.0,
+      "title": "Stop 70 \u00b7 32 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133717_00_373",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 4.828287449432049,
+      "pitch": 0.0,
+      "title": "Stop 68 \u00b7 133 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133504_00_371",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 5.842141603644169,
+      "pitch": 0.0,
+      "title": "Stop 69 \u00b7 137 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133544_00_372",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 4.413894895799528,
+      "pitch": 0.0,
+      "title": "Stop 67 \u00b7 209 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133428_00_370",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 0.6701041441204239,
+      "pitch": -0.8411803449185681,
+      "title": "Stop 7 \u00b7 396 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 5.723219861418495,
+      "pitch": -0.2095334749011724,
+      "title": "Stop 6 \u00b7 411 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111337_0023_d",
+      "link_icon": "aerial"
+    }
+  ],
   "hotspots_2": [],
   "levels_1": [],
   "levels_2": [],
@@ -19,9 +86,10 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": null,
+  "heading_offset": 173.1370541351264,
   "overlays": [],
   "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/img_20261105_133730_00_374/",
   "alt_checked": true,
-  "alt": -14.11
+  "alt": -14.11,
+  "heading_confirmed": true
 }

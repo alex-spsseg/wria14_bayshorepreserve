@@ -10,7 +10,63 @@
   "label_1": "IMG_20261105_133307_00_368 (2026/11/05)",
   "label_2": "",
   "autorotate": false,
-  "hotspots_1": [],
+  "hotspots_1": [
+    {
+      "yaw": 5.826184120191394,
+      "pitch": 0.0,
+      "title": "Stop 64 \u00b7 82 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133238_00_367",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 2.923561548527281,
+      "pitch": 0.0,
+      "title": "Stop 66 \u00b7 92 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133335_00_369",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 0.5794811646764301,
+      "pitch": 0.0,
+      "title": "Stop 67 \u00b7 99 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133428_00_370",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 1.2045026933862895,
+      "pitch": 0.0,
+      "title": "Stop 71 \u00b7 282 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_133730_00_374",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 1.0161459840487024,
+      "pitch": -0.5912348320756547,
+      "title": "Stop 7 \u00b7 669 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    }
+  ],
   "hotspots_2": [],
   "levels_1": [],
   "levels_2": [],
@@ -19,9 +75,10 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": null,
+  "heading_offset": 160.96337541369576,
   "overlays": [],
   "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/img_20261105_133307_00_368/",
   "alt_checked": true,
-  "alt": -16.05
+  "alt": -16.05,
+  "heading_confirmed": true
 }

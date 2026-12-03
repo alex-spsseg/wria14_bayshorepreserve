@@ -1,8 +1,8 @@
 {
   "mode": "single",
   "format": "raw",
-  "yaw_1": 0.0,
-  "pitch_1": 0.0,
+  "yaw_1": 0.3600527082987029,
+  "pitch_1": 0.2848051455469722,
   "yaw_2": 0.0,
   "pitch_2": 0.0,
   "lat": 47.24831490327907,
@@ -19,9 +19,10 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": null,
+  "heading_offset": 168.01734414366877,
   "overlays": [],
   "assets_base": "https://pub-f83252282dea4a2a827efeea248a20ba.r2.dev/wria14_bayshorepreserve/tiles/img_20261105_135247_00_391/",
   "alt_checked": true,
-  "alt": -10.24
+  "alt": -10.24,
+  "heading_confirmed": true
 }

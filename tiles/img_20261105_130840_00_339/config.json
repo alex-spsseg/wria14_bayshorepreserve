@@ -12,17 +12,6 @@
   "autorotate": false,
   "hotspots_1": [
     {
-      "yaw": 1.099224138470473,
-      "pitch": 0.0,
-      "title": "Stop 11 \u00b7 79 ft",
-      "text": "",
-      "link": "",
-      "category": "link",
-      "pin_style": "label_hover",
-      "target": "dji_20261105112051_0028_d",
-      "link_icon": "aerial"
-    },
-    {
       "yaw": 2.1642399653501787,
       "pitch": 0.0,
       "title": "Stop 35 \u00b7 174 ft",
@@ -43,6 +32,61 @@
       "pin_style": "label_hover",
       "target": "img_20261105_130927_00_340",
       "link_icon": "ground"
+    },
+    {
+      "yaw": 4.084516729566245,
+      "pitch": 0.0,
+      "title": "Stop 78 \u00b7 189 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_134305_00_381",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 3.6337038129839034,
+      "pitch": 0.0,
+      "title": "Stop 77 \u00b7 202 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "img_20261105_134217_00_380",
+      "link_icon": "ground"
+    },
+    {
+      "yaw": 3.7345854412742514,
+      "pitch": -0.6158820895607748,
+      "title": "Stop 7 \u00b7 627 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105111509_0024_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 5.415723849275178,
+      "pitch": -0.617400854487315,
+      "title": "Stop 1 \u00b7 631 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105110721_0018_d",
+      "link_icon": "overview"
+    },
+    {
+      "yaw": 1.099224138470473,
+      "pitch": -1.167206355398883,
+      "title": "Stop 11 \u00b7 79 ft",
+      "text": "",
+      "link": "",
+      "category": "link",
+      "pin_style": "label_hover",
+      "target": "dji_20261105112051_0028_d",
+      "link_icon": "aerial"
     },
     {
       "yaw": 0.2893678926902458,
