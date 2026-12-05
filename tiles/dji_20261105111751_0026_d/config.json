@@ -174,7 +174,7 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
   "mobile_1": 5000,
   "mobile_2": 0,
-  "heading_offset": 206.8,
+  "heading_offset": 207.39999999999998,
   "overlays": [
     {
       "label": "Ortho",
@@ -188,5 +188,6 @@
   "platform": "aerial",
   "alt_checked": true,
   "alt": 9.27,
-  "rel_alt": 18.77
+  "rel_alt": 18.77,
+  "heading_confirmed": true
 }

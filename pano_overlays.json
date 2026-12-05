@@ -1,0 +1,15 @@
+{
+  "camera_height": 1.7,
+  "overlays": [
+    {
+      "label": "Lag9n",
+      "url": "overlays/lag9n.geojson",
+      "color": "#00e5ff",
+      "fill": 0.25,
+      "width": 3,
+      "max_dist": 1000,
+      "z_offset": 0,
+      "default_on": true
+    }
+  ]
+}

@@ -532,6 +532,75 @@
       border-radius: 4px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
       transition: all 0.2s ease; user-select: none; position: relative; z-index: 1001;
     }
+    #overlay-panel { display:none; position:fixed; left:250px; bottom:16px; z-index:1500; width:320px; max-height:min(80vh, 680px); flex-direction:column; background:rgba(14,27,51,0.96); border:1px solid #019fc4; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.5); color:#fff; font-size:13px; overflow:hidden; }
+    #overlay-panel.open { display:flex; }
+    #overlay-panel .ov-head, #overlay-edit-host .ov-head { display:flex; align-items:center; justify-content:space-between; padding:7px 10px; background:#1b3f95; font-weight:bold; cursor:move; user-select:none; touch-action:none; }
+    #overlay-panel .ov-head button, #overlay-edit-host .ov-head button { background:none; border:0; color:#fff; cursor:pointer; font-size:14px; }
+    #overlay-panel .ov-body, #overlay-edit-host .ov-body { overflow-y:auto; padding:4px 10px 10px; }
+    #overlay-panel .ov-sec, #overlay-edit-host .ov-sec { border-bottom:1px solid rgba(1,159,196,0.35); padding:4px 0; }
+    #overlay-panel .ov-sec > summary, #overlay-edit-host .ov-sec > summary { cursor:pointer; font-weight:bold; padding:4px 0; }
+    #overlay-panel .ov-row, #overlay-edit-host .ov-row { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+    #overlay-panel .ov-swatch, #overlay-edit-host .ov-swatch { width:14px; height:14px; border-radius:3px; border:1px solid #fff; flex:none; }
+    #overlay-panel .ov-opacity, #overlay-edit-host .ov-opacity { display:flex; align-items:center; gap:8px; margin-top:6px; }
+    #overlay-panel .ov-opacity input, #overlay-edit-host .ov-opacity input { flex:1; }
+    #overlay-panel .ov-field, #overlay-edit-host .ov-field { display:flex; flex-direction:column; gap:3px; font-size:11px; margin:5px 0; }
+    #overlay-panel .ov-field input, #overlay-panel .ov-field select, #overlay-edit-host .ov-field input, #overlay-edit-host .ov-field select { background:#0e1b33; color:#fff; border:1px solid #019fc4; border-radius:3px; padding:4px 6px; font-size:12px; }
+    #overlay-panel .ov-btnrow, #overlay-edit-host .ov-btnrow { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+    #overlay-panel .ov-btnrow button, #overlay-panel .ov-load, #overlay-edit-host .ov-btnrow button, #overlay-edit-host .ov-load { background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:4px; padding:5px 9px; font-size:12px; cursor:pointer; }
+    #overlay-panel .ov-btnrow button.on, #overlay-edit-host .ov-btnrow button.on { background:#019fc4; color:#0e1b33; }
+    #overlay-panel .ov-list, #overlay-edit-host .ov-list { max-height:220px; overflow-y:auto; }
+    #overlay-panel .ov-empty, #overlay-edit-host .ov-empty { color:#9fb; font-size:12px; }
+    #overlay-panel .ov-feat, #overlay-edit-host .ov-feat { padding:5px 2px; border-bottom:1px solid rgba(1,159,196,0.35); }
+    #overlay-panel .ov-feat.sel, #overlay-edit-host .ov-feat.sel { background:rgba(255,255,255,0.14); border-radius:4px; }
+    #overlay-panel .ov-feat-top, #overlay-edit-host .ov-feat-top { display:flex; align-items:center; gap:5px; }
+    #overlay-panel .ov-feat input[type=text], #overlay-edit-host .ov-feat input[type=text] { flex:1; min-width:0; background:#0e1b33; color:#fff; border:1px solid #019fc4; border-radius:3px; padding:3px 5px; font-size:12px; }
+    #overlay-panel .ov-feat > input[type=text], #overlay-edit-host .ov-feat > input[type=text] { width:100%; margin-top:3px; box-sizing:border-box; }
+    #overlay-panel .ov-feat button, #overlay-edit-host .ov-feat button { background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:3px; cursor:pointer; padding:2px 6px; font-size:12px; }
+    #overlay-panel .ov-style, #overlay-edit-host .ov-style { display:flex; align-items:center; gap:5px; margin-top:3px; font-size:11px; }
+    #overlay-panel .ov-style input[type=color], #overlay-edit-host .ov-style input[type=color] { width:30px; height:22px; padding:0; border:1px solid #019fc4; background:none; }
+    #overlay-panel .ov-style input[type=range], #overlay-edit-host .ov-style input[type=range] { flex:1; min-width:0; }
+    #overlay-panel .ov-editbtn, #overlay-edit-host .ov-editbtn { margin-left:auto; background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:3px; cursor:pointer; padding:2px 8px; font-size:11px; }
+    #overlay-panel .ov-meas, #overlay-edit-host .ov-meas { font-size:11px; color:#9ff3ff; margin-top:2px; }
+    #overlay-panel .ov-kind, #overlay-edit-host .ov-kind { font-size:10px; opacity:0.7; }
+    #overlay-panel { width:320px; }
+    #overlay-panel .ov-card, #overlay-edit-host .ov-card { background:rgba(255,255,255,0.05); border:1px solid rgba(1,159,196,0.35); border-radius:6px; padding:8px; margin:8px 0; }
+    #overlay-panel .ov-card h4, #overlay-edit-host .ov-card h4 { margin:0 0 6px; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:#9ff3ff; display:flex; justify-content:space-between; align-items:center; }
+    #overlay-panel .ov-tools, #overlay-edit-host .ov-tools { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    #overlay-panel .ov-tool, #overlay-edit-host .ov-tool { background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:6px; padding:8px 4px; cursor:pointer; font-size:12px; font-weight:bold; line-height:1.2; }
+    #overlay-panel .ov-tool .ic, #overlay-edit-host .ov-tool .ic { display:block; font-size:18px; margin-bottom:2px; }
+    #overlay-panel .ov-tool.on, #overlay-edit-host .ov-tool.on { background:#019fc4; color:#0e1b33; }
+    #overlay-panel .ov-live, #overlay-edit-host .ov-live { display:flex; gap:6px; margin-top:6px; }
+    #overlay-panel .ov-live button, #overlay-edit-host .ov-live button { flex:1; background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:4px; padding:5px; cursor:pointer; font-size:12px; }
+    #overlay-panel .ov-live button.go, #overlay-edit-host .ov-live button.go { background:#2e9e4f; border-color:#2e9e4f; font-weight:bold; }
+    #overlay-panel .ov-help, #overlay-edit-host .ov-help { font-size:12px; color:#ffe27a; margin-top:6px; line-height:1.35; }
+    #overlay-panel .ov-save, #overlay-edit-host .ov-save { width:100%; background:#2e9e4f; color:#fff; border:0; border-radius:6px; padding:9px; font-size:14px; font-weight:bold; cursor:pointer; margin-top:6px; }
+    #overlay-panel .ov-linkbtn, #overlay-edit-host .ov-linkbtn { background:none; border:0; color:#9ff3ff; cursor:pointer; font-size:12px; text-decoration:underline; padding:2px 4px; }
+    #overlay-panel .ov-feat-top .nm, #overlay-edit-host .ov-feat-top .nm { flex:1; min-width:0; }
+    #overlay-panel .ov-more, #overlay-edit-host .ov-more { margin-top:8px; }
+    #overlay-panel .ov-more > summary, #overlay-edit-host .ov-more > summary { cursor:pointer; color:#9ff3ff; font-size:12px; padding:4px 0; }
+    #overlay-edit-host { color:#f1e4ff; font-size:13px; }
+    #overlay-edit-host .ov-row, #overlay-edit-host .ov-opacity, #overlay-edit-host .ov-field, #overlay-edit-host summary { color:#f1e4ff; }
+    #edit-tools-panel[data-tab="overlay-group"] { z-index: 1600; }
+    #overlay-edit-host .ov-grp { border:1px solid rgba(1,159,196,0.5); border-radius:5px; margin:4px 0; background:rgba(1,159,196,0.08); }
+    #overlay-edit-host .ov-grp-head { display:flex; align-items:center; gap:5px; padding:5px 4px; }
+    #overlay-edit-host .ov-grp-head .gname { flex:1; min-width:0; font-weight:bold; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #overlay-edit-host .ov-grp-head .gcount { font-size:11px; color:#9ff3ff; }
+    #overlay-edit-host .ov-grp-body { padding:0 4px 4px 14px; }
+    #overlay-edit-host .ov-grp-head button { background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:3px; cursor:pointer; padding:2px 6px; font-size:11px; }
+    #overlay-panel .ov-hint, #overlay-edit-host .ov-hint { display:none; margin-top:8px; color:#ffcc00; font-size:12px; }
+    #ov-toast { display:none; position:fixed; top:112px; left:50%; transform:translateX(-50%); z-index:1800; max-width:min(640px, 90vw); padding:10px 14px; background:rgba(14,27,51,0.97); border:1px solid #ffcc00; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.55); color:#fff; font-size:13px; }
+    #pano-draw-toolbar { display:none; position:fixed; top:68px; left:50%; transform:translateX(-50%); z-index:1600; align-items:center; gap:6px; flex-wrap:wrap; max-width:92vw; padding:6px 8px; background:rgba(14,27,51,0.95); border:1px solid #019fc4; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.5); color:#fff; font-size:12px; }
+    #pano-draw-toolbar button { background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:4px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer; }
+    #pano-draw-toolbar button.on { background:#019fc4; color:#0e1b33; }
+    #pano-draw-toolbar .tb-hint { color:#9fe; margin-left:4px; }
+    #ov-popup { position:fixed; z-index:1700; width:250px; padding:10px; background:rgba(14,27,51,0.97); border:1px solid #019fc4; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.55); color:#fff; font-size:12px; }
+    #ov-popup input[type=text], #ov-popup textarea { width:100%; box-sizing:border-box; background:#0e1b33; color:#fff; border:1px solid #019fc4; border-radius:3px; padding:4px 6px; font-size:12px; margin-top:4px; font-family:inherit; }
+    #ov-popup .ov-pop-x { position:absolute; top:4px; right:6px; background:none; border:0; color:#fff; cursor:pointer; }
+    #ov-popup .ov-pop-title { font-weight:bold; font-size:13px; padding-right:16px; }
+    #ov-popup .ov-pop-meas { color:#9ff3ff; margin-top:4px; }
+    #ov-popup .ov-pop-note { margin-top:6px; white-space:pre-wrap; }
+    #ov-popup .ov-pop-from { margin-top:6px; opacity:0.7; }
+    #ov-popup .ov-editbtn { margin:8px 0 0; }
     .ctrl-btn:hover { background: #019fc4; color: #0e1b33; }
     .ctrl-btn:active, .ctrl-btn.active { background: #019fc4; color: #0e1b33; border-color: #ffffff; }
 
@@ -1176,7 +1245,9 @@
     body.flat-stop #hdg-aim-btn { display: none; }
     #edit-tools-panel[data-tab="hotspots-group"] #hotspots-group,
     #edit-tools-panel[data-tab="position-group"] #position-group,
-    #edit-tools-panel[data-tab="heading-group"] #heading-group { display: block !important; }
+    #edit-tools-panel[data-tab="heading-group"] #heading-group,
+    #edit-tools-panel[data-tab="overlay-group"] #overlay-group { display: block !important; }
+    body.flat-stop #overlay-group { display: none !important; }
     .edit-group > summary { display: none; }
     .edit-group-body { gap: 8px; padding-top: 0; }
     #edit-tools-panel .edit-tool-btn { background: rgba(179, 102, 255, 0.10); border: 1px solid rgba(179, 102, 255, 0.65); color: #f1e4ff;
@@ -1282,7 +1353,7 @@
 </head>
 <body>
 
-  <div id="build-timestamp">Built 2026-12-03 15:03:47</div>
+  <div id="build-timestamp">Built 2026-12-04 18:36:45</div>
 
   <div id="status-banner"></div>
 
@@ -1433,7 +1504,10 @@
           <button type="button" class="edit-tab" data-tab="hotspots-group" style="display:none;">Hotspots</button>
           <button type="button" class="edit-tab" data-tab="position-group" style="display:none;">Position</button>
           <button type="button" class="edit-tab" data-tab="heading-group" style="display:none;">Heading</button>
+          <button type="button" class="edit-tab" data-tab="overlay-group" style="display:none;">Overlays</button>
         </div>
+        <details class="edit-group" id="overlay-group" style="display:none;" open><summary>Overlays</summary>
+        <div class="edit-group-body" id="overlay-edit-host"></div></details>
         <details class="edit-group" id="hotspots-group" style="display:none;" open><summary>Hotspots</summary>
         <div class="edit-group-body">
           <div class="eg-row2">
@@ -1851,7 +1925,7 @@
       syncEditGroups();
 
       // Tabs: only one block shows at a time, and the last one used is remembered.
-      var tabIds = ['hotspots-group', 'position-group', 'heading-group'];
+      var tabIds = ['hotspots-group', 'position-group', 'heading-group', 'overlay-group'];
       var tabBar = document.getElementById('edit-tabs');
       var curTab = null;
       try { curTab = localStorage.getItem('editToolsTab'); } catch (e) { /* storage blocked */ }
@@ -2199,7 +2273,1430 @@
       });
     })();
 
+    // BEGIN PANO OVERLAY ------------------------------------------------------------------------------------------------
+    // Photo Overlays: GeoJSON points, lines and polygons drawn live on top of a 360 photo.
+    //
+    // Each photo knows where the camera was (lat, lng, optional altitude) and which compass bearing its yaw 0 faces
+    // (heading_offset). Every GeoJSON vertex is turned into a direction from the camera, and a transparent canvas above the
+    // photo redraws those directions whenever the view moves. A straight edge in the world stays straight on screen, so
+    // edges are not densified. Edges that cross behind the viewer are clipped in 3D first, so polygons still fill correctly.
+    //
+    // Data: the repo root holds pano_overlays.json, for example
+    //   { "camera_height": 1.7,
+    //     "overlays": [ { "label": "Proposed channel", "url": "overlays/channel.geojson", "color": "#ffcc00",
+    //                     "fill": 0.25, "width": 3, "default_on": true, "max_dist": 300, "z_offset": 0 } ] }
+    // A GeoJSON Z value is used when the photo has an altitude (both on the same ellipsoidal datum). Otherwise the ground is
+    // taken to be camera_height below the camera. The camera is assumed level.
+    var PanoOverlay = (function () {
+      var R = 6371008.8, D2R = Math.PI / 180, EPS = 0.02;
+      var layers = [];
+      var sides = {};
+      var cameraHeight = 1.7;
+      var globalOpacity = 1;
+      var btn = null, panel = null, hint = null, loadedOnce = false;
+
+      function parseGeometry(g, out, props) {
+        if (!g) return;
+        var t = g.type, c = g.coordinates;
+        if (t === 'Point') out.push({ kind: 'point', rings: [[c]], props: props });
+        else if (t === 'MultiPoint') c.forEach(function (p) { out.push({ kind: 'point', rings: [[p]], props: props }); });
+        else if (t === 'LineString') out.push({ kind: 'line', rings: [c], props: props });
+        else if (t === 'MultiLineString') c.forEach(function (l) { out.push({ kind: 'line', rings: [l], props: props }); });
+        else if (t === 'Polygon') out.push({ kind: 'poly', rings: c, props: props });
+        else if (t === 'MultiPolygon') c.forEach(function (p) { out.push({ kind: 'poly', rings: p, props: props }); });
+        else if (t === 'GeometryCollection') (g.geometries || []).forEach(function (gg) { parseGeometry(gg, out, props); });
+      }
+
+      function parseGeoJson(gj) {
+        var items = [];
+        if (!gj) return items;
+        if (gj.type === 'FeatureCollection') (gj.features || []).forEach(function (f) { parseGeometry(f && f.geometry, items, (f && f.properties) || {}); });
+        else if (gj.type === 'Feature') parseGeometry(gj.geometry, items, gj.properties || {});
+        else parseGeometry(gj, items, {});
+        return items;
+      }
+
+      // World to photo frame. x is to the right of yaw 0, y is up, z is forward (the direction yaw 0 faces).
+      var showMeas = false, selectedProps = null, popupEl = null, useElev = false, drawHeights = {};
+      // ---- terrain: USGS 3DEP elevation around each stop (one small grid per stop, fetched once) -----------------------
+      // Ground under every vertex comes from the DEM, so shapes sit on the real ground from any stop. DEM heights are NAVD88
+      // metres while the drone altitude is ellipsoidal, so 'altCorr' (metres added to the camera altitude) bridges the two.
+      // It is worked out automatically from the first drone stop (takeoff assumed near ground level) and can be edited.
+      var terrainOn = true, altCorr = 21, altCorrAuto = false, demCache = {}, demStatus = '', demVer = 0, stopAdj = {};
+      function corrFor(p) { return altCorr + ((p && stopAdj[p.stop]) || 0); }
+      try { var tsv = JSON.parse(localStorage.getItem('panoTerrain') || '{}'); if (tsv.on === false) terrainOn = false; if (tsv.corr != null && isFinite(tsv.corr) && tsv.v === 2) { altCorr = tsv.corr; altCorrAuto = false; } if (tsv.v === 2 && tsv.adj && typeof tsv.adj === 'object') stopAdj = tsv.adj; } catch (e) { /* ok */ }
+      function saveTerrain() { try { localStorage.setItem('panoTerrain', JSON.stringify({ v: 2, on: terrainOn, corr: altCorrAuto ? null : altCorr, adj: stopAdj })); } catch (e) { /* ok */ } }
+      var DEM_HALF = 300, DEM_N = 61;                       // 600 m square at 10 m spacing
+      var DEM_URL = 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples';
+      function demKey(p) { return String(p.stop || (p.lat.toFixed(5) + ',' + p.lng.toFixed(5))); }
+      function demFetchRows(g, r0, r1) {
+        var pts = [];
+        for (var r = r0; r < r1; r++) for (var c = 0; c < DEM_N; c++) pts.push([g.lng0 + c * g.dLng, g.lat0 + r * g.dLat]);
+        var body = 'geometry=' + encodeURIComponent(JSON.stringify({ points: pts, spatialReference: { wkid: 4326 } })) +
+          '&geometryType=esriGeometryMultipoint&returnFirstValueOnly=true&interpolation=RSP_BilinearInterpolation&f=json';
+        function parse(j) {
+          var smp = j && j.samples; if (!smp || !smp.length) throw new Error((j && j.error && j.error.message) || 'no samples');
+          var got = 0;
+          for (var i = 0; i < smp.length; i++) {
+            var sm = smp[i], v = parseFloat(sm && sm.value), col, row;
+            if (sm && sm.location && isFinite(sm.location.x) && isFinite(sm.location.y)) {      // place each value by its own coordinates
+              col = Math.round((sm.location.x - g.lng0) / g.dLng); row = Math.round((sm.location.y - g.lat0) / g.dLat);
+            } else if (smp.length === pts.length) { col = i % DEM_N; row = r0 + Math.floor(i / DEM_N); }
+            else continue;
+            if (col < 0 || col >= DEM_N || row < 0 || row >= DEM_N) continue;
+            if (isFinite(v) && v > -500) { g.vals[row * DEM_N + col] = v; got++; }
+          }
+          if (!got) throw new Error('no elevation values');
+        }
+        return fetch(DEM_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+          .then(function (r) { return r.json(); }).then(parse)
+          .catch(function () {   // fall back to the local preview server, which makes the request itself
+            if (!onLocalPreviewHost) throw new Error('blocked');
+            return fetch('/__elev', { method: 'POST', body: JSON.stringify({ points: pts }) }).then(function (r) { return r.json(); }).then(function (j) {
+              if (!j || !j.samples) throw new Error((j && j.error) || 'preview elevation lookup failed');
+              parse(j);
+            });
+          });
+      }
+      function demFor(p) {
+        if (!p) return null;
+        var k = demKey(p), g = demCache[k];
+        if (g) return g.ready ? g : null;
+        var dLat = 2 * DEM_HALF / (DEM_N - 1) / (R * D2R), dLng = 2 * DEM_HALF / (DEM_N - 1) / (Math.cos(p.lat * D2R) * R * D2R);
+        g = demCache[k] = { ready: false, failed: false, lat0: p.lat - DEM_HALF / (R * D2R), lng0: p.lng - DEM_HALF / (Math.cos(p.lat * D2R) * R * D2R), dLat: dLat, dLng: dLng, vals: (function () { var a = new Array(DEM_N * DEM_N); for (var i = 0; i < a.length; i++) a[i] = NaN; return a; })() };
+        demStatus = 'Loading terrain for ' + (p.stop || 'this stop') + '...'; updateTerrainInfo();
+        var rows = [], step = 16;                                          // 16 rows x 61 = 976 points per request
+        for (var r = 0; r < DEM_N; r += step) rows.push([r, Math.min(DEM_N, r + step)]);
+        Promise.all(rows.map(function (rr) { return demFetchRows(g, rr[0], rr[1]); })).then(function () {
+          var okc = 0; g.vals.forEach(function (v) { if (isFinite(v)) okc++; });
+          if (okc < g.vals.length * 0.5) throw new Error('too few elevation values returned');
+          g.valid = okc; g.nodata = g.vals.length - okc;
+          for (var pass = 0; pass < DEM_N && g.nodata; pass++) {            // fill gaps (water, no data) from their neighbours
+            var nv = g.vals.slice(), left = 0;
+            for (var rr = 0; rr < DEM_N; rr++) for (var cc = 0; cc < DEM_N; cc++) {
+              if (isFinite(g.vals[rr * DEM_N + cc])) continue;
+              var sum = 0, cnt = 0;
+              [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var r2 = rr + d[0], c2 = cc + d[1]; if (r2 >= 0 && r2 < DEM_N && c2 >= 0 && c2 < DEM_N && isFinite(g.vals[r2 * DEM_N + c2])) { sum += g.vals[r2 * DEM_N + c2]; cnt++; } });
+              if (cnt) nv[rr * DEM_N + cc] = sum / cnt; else left++;
+            }
+            g.vals = nv; if (!left) break;
+          }
+          g.min = Infinity; g.max = -Infinity; g.vals.forEach(function (v) { if (isFinite(v)) { if (v < g.min) g.min = v; if (v > g.max) g.max = v; } });
+          g.ready = true; demVer++;
+          if (altCorrAuto && altCorr == null) autoCorr(p, g);
+          demStatus = ''; updateTerrainInfo(); refresh();
+        }).catch(function (err) {
+          g.failed = true; demStatus = 'Terrain lookup failed (' + (err && err.message || 'network') + '). Using flat ground at the camera height instead.'; updateTerrainInfo(); refresh();
+        });
+        return null;
+      }
+      function demZ(g, lat, lng, strict) {
+        var fc = (lng - g.lng0) / g.dLng, fr = (lat - g.lat0) / g.dLat;
+        if (!(fc >= 0 && fr >= 0 && fc <= DEM_N - 1 && fr <= DEM_N - 1)) {
+          if (strict) return null;                                          // the ray walk needs to know where the grid ends
+          fc = Math.max(0, Math.min(DEM_N - 1, fc)); fr = Math.max(0, Math.min(DEM_N - 1, fr));    // shape vertices use the nearest edge cell
+        }
+        var c0 = Math.min(DEM_N - 2, Math.floor(fc)), r0 = Math.min(DEM_N - 2, Math.floor(fr)), tc = fc - c0, tr = fr - r0;
+        var a = g.vals[r0 * DEM_N + c0], b = g.vals[r0 * DEM_N + c0 + 1], c = g.vals[(r0 + 1) * DEM_N + c0], d = g.vals[(r0 + 1) * DEM_N + c0 + 1];
+        if (!isFinite(a) || !isFinite(b) || !isFinite(c) || !isFinite(d)) return null;
+        return (a * (1 - tc) + b * tc) * (1 - tr) + (c * (1 - tc) + d * tc) * tr;
+      }
+      function autoCorr(p, g) {
+        if (p.alt == null || !isFinite(p.alt) || p.rel_alt == null || !(p.rel_alt > 2)) return;
+        var zc = demZ(g, p.lat, p.lng); if (zc == null) return;
+        altCorr = (zc + Number(p.rel_alt)) - p.alt;                       // camera height above DEM equals rel_alt at this stop
+      }
+      function terrainReady(p) {
+        return terrainOn && p && p.alt != null && isFinite(p.alt) && altCorr != null && demFor(p) != null;
+      }
+      var terrainInfoEl = null;
+      function updateTerrainInfo() {
+        if (!terrainInfoEl) return;
+        var p = pending.L, g = p && demCache[demKey(p)];
+        terrainInfoEl.textContent = !terrainOn ? 'Terrain is off: flat ground at the camera height.' :
+          demStatus || (g && g.ready ? ('Terrain loaded' + (altCorr != null ? ', altitude correction ' + (altCorr >= 0 ? '+' : '') + altCorr.toFixed(1) + ' m' + (altCorrAuto ? ' (automatic)' : (altCorr === 21 ? ' (typical for this area)' : '')) : ', no altitude correction yet (needs a drone stop with relative altitude)')) : 'Terrain not loaded for this stop yet.');
+      }
+      // Height of the camera above the ground you are drawing on. Defaults to the photo's relative altitude (drone) or the
+      // repo camera height (ground photo); set it by hand when the ground is lower or higher than the takeoff point.
+      function drawCamH(pose) {
+        var o = pose && drawHeights[pose.stop];
+        return (o != null && isFinite(o) && o > 0.3) ? o : camHOf(pose, null);
+      }
+      function fmtNum(n, d) { return n.toLocaleString(undefined, { maximumFractionDigits: d }); }
+      function fmtLen(m) { return fmtNum(m, m < 100 ? 1 : 0) + ' m (' + fmtNum(m * 3.28084, m * 3.28084 < 100 ? 1 : 0) + ' ft)'; }
+      function fmtArea(m2) { var ac = m2 / 4046.856; return fmtNum(ac, ac < 0.1 ? 3 : (ac < 10 ? 2 : 1)) + ' ac'; }
+      // pts: [{x, y, z}] metres in the photo frame (x right, y up, z forward)
+      function measureRings(kind, rings) {
+        if (kind === 'line') {
+          var r0 = rings[0], L = 0;
+          for (var i = 1; i < r0.length; i++) L += Math.sqrt(Math.pow(r0[i].x - r0[i - 1].x, 2) + Math.pow(r0[i].y - r0[i - 1].y, 2) + Math.pow(r0[i].z - r0[i - 1].z, 2));
+          return L > 0 ? fmtLen(L) : '';
+        }
+        if (kind === 'poly') {
+          var A = 0;
+          rings.forEach(function (ring, k) {
+            var a = 0;
+            for (var i = 0; i < ring.length; i++) { var p = ring[i], q = ring[(i + 1) % ring.length]; a += p.x * q.z - q.x * p.z; }
+            a = Math.abs(a) / 2; A += k === 0 ? a : -a;
+          });
+          return A > 0 ? fmtArea(A) : '';
+        }
+        return '';
+      }
+      // The same measurement from a saved GeoJSON feature, for the list.
+      function measureFeature(f) {
+        var g = f.geometry; if (!g || g.type === 'Point') return '';
+        var rr = g.type === 'Polygon' ? g.coordinates : [g.coordinates];
+        var lat0 = rr[0][0][1], lng0 = rr[0][0][0];
+        var kE = Math.cos(lat0 * D2R) * R * D2R, kN = R * D2R;
+        var rings = rr.map(function (ring) { return ring.map(function (c) { return { x: (c[0] - lng0) * kE, y: 0, z: (c[1] - lat0) * kN }; }); });
+        return measureRings(g.type === 'Polygon' ? 'poly' : 'line', rings);
+      }
+
+      function pickAt(side, cx, cy) {
+        var sd = sides[side]; if (!sd || !sd.pose) return false;
+        var rect = sd.el.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        var probe = { px: (cx - rect.left) * dpr, py: (cy - rect.top) * dpr, dpr: dpr, hit: null };
+        var ctx = sd.ctx; ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        try { drawCore(sd, side, ctx, sd.el.clientWidth, sd.el.clientHeight, 1, probe); } catch (e) { probe.hit = null; }
+        ctx.restore();
+        if (!probe.hit) { if (selectedProps) { selectedProps = null; hidePopup(); highlightRow(); schedule(side); } return false; }
+        selectedProps = probe.hit.it.props;
+        showPopup(probe.hit, cx, cy);
+        highlightRow(); schedule(side);
+        return true;
+      }
+      function hidePopup() { if (popupEl) { popupEl.remove(); popupEl = null; } }
+      function showPopup(hit, cx, cy) {
+        hidePopup();
+        var props = hit.it.props || {};
+        var mine = drawn.some(function (f) { return f.properties === props; });
+        popupEl = document.createElement('div'); popupEl.id = 'ov-popup';
+        popupEl.addEventListener('click', function (e) { e.stopPropagation(); });
+        popupEl.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'ov-pop-x'; x.textContent = '✕';
+        x.addEventListener('click', function () { selectedProps = null; hidePopup(); highlightRow(); refresh(); });
+        popupEl.appendChild(x);
+        var meas = measureRings(hit.it.kind, hit.it.rings);
+        if (mine) {
+          var ni = document.createElement('input'); ni.type = 'text'; ni.value = props.name || ''; ni.placeholder = 'Name';
+          ni.addEventListener('keydown', function (e) { e.stopPropagation(); });
+          ni.addEventListener('change', function () { props.name = ni.value; rebuildDrawn(); renderList(); });
+          popupEl.appendChild(ni);
+          if (meas) { var m = document.createElement('div'); m.className = 'ov-pop-meas'; m.textContent = meas; popupEl.appendChild(m); }
+          var nt = document.createElement('textarea'); nt.rows = 3; nt.value = props.note || ''; nt.placeholder = 'Note';
+          nt.addEventListener('keydown', function (e) { e.stopPropagation(); });
+          nt.addEventListener('change', function () { props.note = nt.value; renderList(); });
+          popupEl.appendChild(nt);
+        } else {
+          var h = document.createElement('div'); h.className = 'ov-pop-title'; h.textContent = props.name || props.label || props.Name || 'Shape'; popupEl.appendChild(h);
+          if (meas) { var m2 = document.createElement('div'); m2.className = 'ov-pop-meas'; m2.textContent = meas; popupEl.appendChild(m2); }
+          if (props.note || props.description) { var n2 = document.createElement('div'); n2.className = 'ov-pop-note'; n2.textContent = props.note || props.description; popupEl.appendChild(n2); }
+          var from = document.createElement('div'); from.className = 'ov-pop-from'; from.textContent = 'Layer: ' + (hit.layer.label || hit.layer.url); popupEl.appendChild(from);
+          if (onLocalPreviewHost && hit.layer.raw) {
+            var eb = document.createElement('button'); eb.type = 'button'; eb.className = 'ov-editbtn'; eb.textContent = 'Edit this layer';
+            eb.addEventListener('click', function () { var L = hit.layer; hidePopup(); selectedProps = null; editLayer(L); if (panel) { panel.classList.add('open'); if (btn) btn.classList.add('active'); } });
+            popupEl.appendChild(eb);
+          }
+        }
+        document.body.appendChild(popupEl);
+        popupEl.style.left = Math.max(8, Math.min(cx + 14, window.innerWidth - 270)) + 'px';
+        popupEl.style.top = Math.max(8, Math.min(cy + 14, window.innerHeight - popupEl.offsetHeight - 12)) + 'px';
+      }
+      function highlightRow() {
+        if (!listEl) return;
+        for (var i = 0; i < drawn.length && i < listEl.children.length; i++) {
+          var on = drawn[i].properties === selectedProps;
+          listEl.children[i].classList.toggle('sel', on);
+          if (on && listEl.children[i].scrollIntoView) listEl.children[i].scrollIntoView({ block: 'nearest' });
+        }
+      }
+
+      function camHOf(pose, layer) {
+        if (pose && pose.rel_alt != null && isFinite(pose.rel_alt) && pose.rel_alt > 2) return Number(pose.rel_alt);
+        return (layer && layer.camera_height != null) ? layer.camera_height : cameraHeight;
+      }
+      function projectLayer(layer, pose) {
+        var kE = Math.cos(pose.lat * D2R) * R * D2R, kN = R * D2R;
+        var hd = pose.heading * D2R, ch = Math.cos(hd), sh = Math.sin(hd);
+        var useZ = useElev && pose.alt != null && isFinite(pose.alt);
+        var zoff = layer.z_offset || 0;
+        var camH = camHOf(pose, layer);
+        var dem = terrainReady(pose) ? demFor(pose) : null, camZ = dem ? pose.alt + corrFor(pose) : 0;
+        return layer.items.map(function (it) {
+          var minD = Infinity;
+          var rings = it.rings.map(function (ring) {
+            return ring.map(function (p) {
+              var e = (p[0] - pose.lng) * kE, n = (p[1] - pose.lat) * kN;
+              var gzv = dem ? demZ(dem, p[1], p[0]) : null;
+              var up = gzv != null ? (gzv + zoff - camZ) : ((useZ && !dem && p.length > 2 && isFinite(p[2])) ? (p[2] + zoff - pose.alt) : (zoff - camH));
+              var x = e * ch - n * sh, z = e * sh + n * ch;
+              var d = Math.sqrt(x * x + up * up + z * z);
+              if (d < minD) minD = d;
+              return { x: x, y: up, z: z, d: d };
+            });
+          });
+          return { kind: it.kind, props: it.props, rings: rings, minD: minD };
+        });
+      }
+
+      function unit(v) {
+        var l = Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z) || 1;
+        return { x: v.x / l, y: v.y / l, z: v.z / l };
+      }
+
+      function hexToRgba(hex, a) {
+        var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+        if (!m) return 'rgba(255,204,0,' + a + ')';
+        var n = parseInt(m[1], 16);
+        return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+      }
+
+      function schedule(side) {
+        var s = sides[side];
+        if (!s || s.scheduled) return;
+        s.scheduled = true;
+        requestAnimationFrame(function () { draw(side); });
+      }
+
+      function draw(side) {
+        var s = sides[side];
+        if (!s) return;
+        s.scheduled = false;
+        try { drawInner(s, side); } catch (e) { /* an overlay problem must never break the viewer */ }
+      }
+
+      function drawInner(s, side) {
+        var el = s.el, w = el.clientWidth, h = el.clientHeight, dpr = window.devicePixelRatio || 1;
+        if (s.canvas.width !== Math.round(w * dpr) || s.canvas.height !== Math.round(h * dpr)) {
+          s.canvas.width = Math.round(w * dpr);
+          s.canvas.height = Math.round(h * dpr);
+        }
+        var ctx = s.ctx;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        drawCore(s, side, ctx, w, h, 1);
+      }
+      // Draws this side's overlays into any 2D context. w and h are the view size in the units view.coordinatesToScreen
+      // returns, and ls scales line widths, text and point sizes (used when saving the view as a larger picture).
+      function drawCore(s, side, ctx, w, h, LS, probe) {
+        var pose = s.pose;
+        if (!pose || !w || !h) return;
+        var view = s.viewer.view();
+        if (!view) return;
+        var vp = view.parameters();
+        // Marzipano pitch is positive DOWN, so up = -sin(pitch).
+        var f = [Math.sin(vp.yaw) * Math.cos(vp.pitch), -Math.sin(vp.pitch), Math.cos(vp.yaw) * Math.cos(vp.pitch)];
+        var key = pose.lat + '|' + pose.lng + '|' + pose.alt + '|' + pose.rel_alt + '|' + pose.heading + '|' + useElev + '|' + terrainOn + '|' + corrFor(pose) + '|' + demVer;
+        var tmp = {};
+
+        function dotf(u) { return u.x * f[0] + u.y * f[1] + u.z * f[2]; }
+        function toScreen(u) {
+          var r = view.coordinatesToScreen({ yaw: Math.atan2(u.x, u.z), pitch: -Math.asin(Math.max(-1, Math.min(1, u.y))) }, tmp);
+          return (r && r.x != null && isFinite(r.x) && isFinite(r.y)) ? [r.x, r.y] : null;
+        }
+        function cross(a, b) {      // where the edge a to b meets the near plane
+          var da = dotf(a), db = dotf(b), t = (EPS - da) / (db - da);
+          return unit({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y), z: a.z + t * (b.z - a.z) });
+        }
+        function clipLine(us) {     // runs of unit vectors that are in front of the viewer
+          var runs = [], run = [];
+          for (var i = 0; i < us.length; i++) {
+            var inNow = dotf(us[i]) > EPS, inPrev = i > 0 && dotf(us[i - 1]) > EPS;
+            if (inNow) {
+              if (i > 0 && !inPrev) run.push(cross(us[i - 1], us[i]));
+              run.push(us[i]);
+            } else if (inPrev) {
+              run.push(cross(us[i - 1], us[i]));
+              runs.push(run); run = [];
+            }
+          }
+          if (run.length) runs.push(run);
+          return runs;
+        }
+        function clipRing(us) {     // Sutherland Hodgman against the near plane
+          var out = [];
+          for (var i = 0; i < us.length; i++) {
+            var a = us[i], b = us[(i + 1) % us.length];
+            var ina = dotf(a) > EPS, inb = dotf(b) > EPS;
+            if (ina) out.push(a);
+            if (ina !== inb) out.push(cross(a, b));
+          }
+          return out;
+        }
+        function pathOf(us, close) {
+          var started = false;
+          for (var i = 0; i < us.length; i++) {
+            var p = toScreen(us[i]);
+            if (!p) continue;
+            if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]);
+          }
+          if (close && started) ctx.closePath();
+        }
+
+        var labelsOn = true;
+        function drawTag(it, us) {
+          if (!labelsOn) return;
+          var label = it.props && (it.props.name || it.props.label || it.props.Name);
+          if (!us.length) return;
+          if (!label) label = '';
+          var ax = 0, ay = 0, az = 0, n = 0;
+          us.forEach(function (u) { if (dotf(u) > EPS) { ax += u.x; ay += u.y; az += u.z; n++; } });
+          if (!n) return;
+          var p = toScreen(unit({ x: ax, y: ay, z: az }));
+          if (!p) return;
+          var meas = showMeas ? (it._m != null ? it._m : (it._m = measureRings(it.kind, it.rings))) : '';
+          ctx.font = 'bold ' + (13 * LS) + 'px sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+          ctx.lineWidth = 4 * LS; ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+          ctx.strokeText(String(label), p[0], p[1] - (meas ? 8 * LS : 0)); ctx.fillStyle = '#ffffff'; ctx.fillText(String(label), p[0], p[1] - (meas ? 8 * LS : 0));
+          if (meas) { ctx.font = (12 * LS) + 'px sans-serif'; ctx.strokeText(meas, p[0], p[1] + 8 * LS); ctx.fillStyle = '#9ff3ff'; ctx.fillText(meas, p[0], p[1] + 8 * LS); }
+          ctx.textAlign = 'start';
+        }
+        layers.forEach(function (layer) {
+          if (!layer.visible) return;
+          if (layer.stops && layer.stops.length && layer.stops.indexOf(pose.stop) < 0) return;
+          labelsOn = layer.labels !== false;
+          var pr = layer.proj[side];
+          if (!pr || pr.key !== key) pr = layer.proj[side] = { key: key, items: projectLayer(layer, pose) };
+          var maxD = layer.max_dist != null ? layer.max_dist : 300;
+          var color = layer.color || '#ffcc00', fillA = layer.fill != null ? layer.fill : 0.25;
+          var width = layer.width || 3, pr_ = layer.point_radius || 6;
+          ctx.globalAlpha = globalOpacity;
+          ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+          pr.items.forEach(function (it) {
+            if (it.minD > maxD) return;
+            if (it.props && it.props._hidden) return;
+            if (it.props && it.props.only_stops && it.props.only_stops.length && it.props.only_stops.indexOf(pose.stop) < 0) return;
+            var pp = it.props || {};
+            var stroke = pp.stroke || color;
+            var fa = pp['fill-opacity'] != null ? Number(pp['fill-opacity']) : fillA;
+            var fillC = pp.fill ? hexToRgba(pp.fill, fa) : hexToRgba(pp.stroke || color, fa);
+            var lw = pp['stroke-width'] != null ? Number(pp['stroke-width']) : width;
+            var sel = !probe && (it.props === selectedProps);
+            ctx.strokeStyle = stroke; ctx.fillStyle = fillC; ctx.lineWidth = lw * LS;
+            if (it.kind === 'point') {
+              var v = it.rings[0][0];
+              if (v.d < 0.05) return;
+              var u = unit(v);
+              if (dotf(u) <= EPS) return;
+              var p = toScreen(u);
+              if (!p) return;
+              if (pp.text && !labelsOn && !probe) return;
+              if (pp.text) {
+                var tfs = (pp['font-size'] != null ? Number(pp['font-size']) : 16) * LS, ttx = String(pp.name || pp.label || '');
+                ctx.font = 'bold ' + tfs + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                var tw = ctx.measureText(ttx).width;
+                if (probe) { var dx = Math.abs(p[0] * probe.dpr - probe.px), dy = Math.abs(p[1] * probe.dpr - probe.py); if (dx <= (tw / 2 + 6 * probe.dpr) && dy <= (tfs / 2 + 6 * probe.dpr)) probe.hit = { it: it, layer: layer }; ctx.textAlign = 'start'; return; }
+                if (sel) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2 * LS; ctx.strokeRect(p[0] - tw / 2 - 5 * LS, p[1] - tfs / 2 - 4 * LS, tw + 10 * LS, tfs + 8 * LS); }
+                ctx.lineWidth = Math.max(3, tfs / 5); ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.strokeText(ttx, p[0], p[1]);
+                ctx.fillStyle = pp.stroke || '#ffffff'; ctx.fillText(ttx, p[0], p[1]);
+                ctx.textAlign = 'start';
+                return;
+              }
+              if (probe) { if (Math.hypot(p[0] * probe.dpr - probe.px, p[1] * probe.dpr - probe.py) <= (pr_ + 9) * probe.dpr) probe.hit = { it: it, layer: layer }; return; }
+              if (sel) { ctx.beginPath(); ctx.arc(p[0], p[1], (pr_ + 5) * LS, 0, Math.PI * 2); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3 * LS; ctx.stroke(); ctx.strokeStyle = stroke; ctx.lineWidth = lw * LS; }
+              ctx.beginPath(); ctx.arc(p[0], p[1], pr_ * LS, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              var label = it.props.label || it.props.name || it.props.Name;
+              if (label && labelsOn) {
+                ctx.font = 'bold ' + (12 * LS) + 'px sans-serif'; ctx.textBaseline = 'middle';
+                ctx.lineWidth = 3 * LS; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.strokeText(String(label), p[0] + (pr_ + 5) * LS, p[1]);
+                ctx.fillStyle = '#ffffff'; ctx.fillText(String(label), p[0] + (pr_ + 5) * LS, p[1]);
+              }
+            } else if (it.kind === 'line') {
+              var us = it.rings[0].filter(function (q) { return q.d > 0.05; }).map(unit);
+              ctx.beginPath();
+              clipLine(us).forEach(function (run) { pathOf(run, false); });
+              if (probe) { ctx.lineWidth = Math.max(lw, 12) * probe.dpr; if (ctx.isPointInStroke(probe.px, probe.py)) probe.hit = { it: it, layer: layer }; return; }
+              if (sel) { ctx.lineWidth = (lw + 5) * LS; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.lineWidth = lw * LS; ctx.strokeStyle = stroke; }
+              ctx.stroke();
+              if (!probe) drawTag(it, us);
+            } else {
+              ctx.beginPath();
+              it.rings.forEach(function (ring) {
+                var us2 = ring.filter(function (q) { return q.d > 0.05; }).map(unit);
+                if (us2.length < 3) return;
+                var cl = clipRing(us2);
+                if (cl.length >= 3) pathOf(cl, true);
+              });
+              if (probe) {
+                var inside = ctx.isPointInPath(probe.px, probe.py, 'evenodd');
+                ctx.lineWidth = Math.max(lw, 12) * probe.dpr;
+                if (inside || ctx.isPointInStroke(probe.px, probe.py)) probe.hit = { it: it, layer: layer };
+                return;
+              }
+              if (fa > 0) ctx.fill('evenodd');
+              if (sel) { ctx.lineWidth = (lw + 5) * LS; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.lineWidth = lw * LS; ctx.strokeStyle = stroke; }
+              ctx.stroke();
+              if (!probe) drawTag(it, it.rings[0].filter(function (q) { return q.d > 0.05; }).map(unit));
+            }
+          });
+          ctx.globalAlpha = 1;
+        });
+      }
+
+      // Shapes on the minimap, so you can check them against the aerial image (the real ground truth for position).
+      var mapGroup = null, mapShow = false, mapSig = '';
+      function syncMiniMap() {
+        try {
+          var sm = (typeof siteMap !== 'undefined') ? siteMap : null;
+          if (!sm || typeof L === 'undefined') return;
+          var sig = mapShow + '|' + layers.map(function (l) { return (l.visible ? 1 : 0) + ':' + (l.items ? l.items.length : 0) + ':' + l.color; }).join(',') + '|' + JSON.stringify(drawn.map(function (f) { return f.geometry.coordinates; })) + '|' + (cur ? cur.length : 0);
+          if (sig === mapSig && mapGroup && sm.hasLayer(mapGroup)) return;
+          mapSig = sig;
+          if (mapGroup) { try { sm.removeLayer(mapGroup); } catch (e) { /* ok */ } mapGroup = null; }
+          if (!mapShow) return;
+          mapGroup = L.layerGroup();
+          layers.forEach(function (l) {
+            if (!l.visible || !l.items) return;
+            var col = l.color || '#00e5ff';
+            l.items.forEach(function (it) {
+              it.rings.forEach(function (ring) {
+                var ll = ring.map(function (p) { return [p[1], p[0]]; });
+                if (it.kind === 'poly') L.polygon(ll, { color: col, weight: 2, fillOpacity: 0.2, interactive: false }).addTo(mapGroup);
+                else if (it.kind === 'line') L.polyline(ll, { color: col, weight: 2, interactive: false }).addTo(mapGroup);
+                else ll.forEach(function (q) { L.circleMarker(q, { radius: 4, color: col, weight: 2, fillOpacity: 0.8, interactive: false }).addTo(mapGroup); });
+              });
+            });
+          });
+          mapGroup.addTo(sm);
+        } catch (e) { /* the minimap must never break the overlay */ }
+      }
+      function refresh() { Object.keys(sides).forEach(schedule); updateHint(); syncMiniMap(); }
+
+      function attach(side, viewer, el) {
+        if (sides[side] && sides[side].viewer === viewer) return;
+        var canvas = document.createElement('canvas');
+        canvas.className = 'pano-overlay-canvas';
+        canvas.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;';
+        el.appendChild(canvas);   // appended right after the viewer is made, so hotspots stay above it
+        sides[side] = { viewer: viewer, el: el, canvas: canvas, ctx: canvas.getContext('2d'), pose: null, scheduled: false };
+        var go = function () { schedule(side); };
+        // While drawing, a transparent shield takes the pointer so the viewer's own drag handling cannot steal the click.
+        // A click (no movement) adds a vertex, a drag pans the photo, the wheel zooms.
+        var shield = document.createElement('div');
+        shield.className = 'pano-draw-shield';
+        shield.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;display:none;cursor:crosshair;touch-action:none;';
+        el.appendChild(shield);
+        sides[side].shield = shield;
+        // Outside drawing mode, a click (no drag) on a shape selects it and opens its popup.
+        var selDown = null;
+        el.addEventListener('pointerdown', function (e) {
+          if (drawMode) { selDown = null; return; }
+          if (e.target.closest && e.target.closest('button,a,input,select,textarea,.hotspot-pin,#overlay-panel,#ov-popup')) { selDown = null; return; }
+          selDown = { x: e.clientX, y: e.clientY };
+        }, true);
+        el.addEventListener('pointerup', function (e) {
+          var d = selDown; selDown = null;
+          if (!d || drawMode) return;
+          if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 5) return;
+          pickAt(side, e.clientX, e.clientY);
+        }, true);
+        var drag = null;
+        shield.addEventListener('pointerdown', function (e) {
+          drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0 };
+          try { shield.setPointerCapture(e.pointerId); } catch (x) { /* ok */ }
+          e.preventDefault();
+        });
+        shield.addEventListener('pointermove', function (e) {
+          if (!drag) return;
+          var dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+          drag.lx = e.clientX; drag.ly = e.clientY;
+          drag.moved += Math.abs(dx) + Math.abs(dy);
+          if (drag.moved > 6) {
+            var v = viewer.view(), k = v.fov() / (el.clientWidth || 800);
+            v.setYaw(v.yaw() - dx * k); v.setPitch(v.pitch() + dy * k);
+          }
+        });
+        shield.addEventListener('pointerup', function (e) {
+          var d = drag; drag = null;
+          if (d && d.moved <= 6 && matching) { try { doMatch(e.clientX, e.clientY); } catch (err) { setMatching(false); say('Match error: ' + err.message, true); } return; }
+          if (d && d.moved <= 6) {
+            downPt = { x: e.clientX, y: e.clientY, side: side };
+            try { say('Click received...'); onUp(side, e); } catch (err) { say('Draw error: ' + err.message); console.error(err); }
+          }
+        });
+        shield.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          var v = viewer.view(); v.setFov(v.fov() * (1 + Math.sign(e.deltaY) * 0.08));
+        }, { passive: false });
+        shield.addEventListener('dblclick', function () { if (drawMode) finishShape(); });
+        try { viewer.addEventListener('viewChange', go); } catch (e) { /* older build */ }
+        try { viewer.addEventListener('sceneChange', go); } catch (e) { /* older build */ }
+        if (window.ResizeObserver) new ResizeObserver(go).observe(el);
+        else window.addEventListener('resize', go);
+        schedule(side);
+      }
+
+      function setPose(side, pose) {
+        var ok = pose && pose.lat != null && pose.lng != null && pose.heading != null &&
+                 isFinite(pose.lat) && isFinite(pose.lng) && isFinite(pose.heading);
+        if (!sides[side]) { sides[side] = sides[side] || null; }
+        var prevStop = pending[side] ? pending[side].stop : null;
+        pending[side] = ok ? pose : null;
+        if (sides[side]) sides[side].pose = pending[side];
+        if (ok && terrainOn && pose.alt != null) demFor(pose);
+        refresh();
+        if (side === 'L' && ok && pose.stop !== prevStop && panel && !drawMode) buildPanel();
+      }
+      var pending = {};
+      var origAttach = attach;
+      attach = function (side, viewer, el) { origAttach(side, viewer, el); if (sides[side] && pending[side]) sides[side].pose = pending[side]; };
+
+
+      // ---- drawing: click on the photo, the ray from the camera meets flat ground camera_height below ----------------
+      var drawMode = null, cur = [], drawn = [], drawLayer = null, drawSide = 'L', downPt = null, statusEl = null;
+      function ensureDrawLayer() {
+        if (drawLayer) return;
+        drawLayer = { label: 'My drawing', url: '#drawn', color: '#00e5ff', fill: 0.25, width: 3, max_dist: 1e9, visible: true, proj: {}, items: [], _drawn: true };
+        layers.push(drawLayer);
+      }
+      function rebuildDrawn() {
+        ensureDrawLayer();
+        var feats = drawn.slice();
+        if (cur.length && drawMode) {
+          if (drawMode === 'point') { /* points commit at once */ }
+          else if (drawMode === 'line' && cur.length >= 1) feats.push({ type: 'Feature', properties: {}, geometry: cur.length > 1 ? { type: 'LineString', coordinates: cur } : { type: 'Point', coordinates: cur[0] } });
+          else if (drawMode === 'polygon') feats.push({ type: 'Feature', properties: {}, geometry: cur.length > 2 ? { type: 'Polygon', coordinates: [cur.concat([cur[0]])] } : (cur.length === 2 ? { type: 'LineString', coordinates: cur } : { type: 'Point', coordinates: cur[0] }) });
+        }
+        drawLayer.items = parseGeoJson({ type: 'FeatureCollection', features: feats });
+        drawLayer.proj = {};
+        refresh();
+      }
+      // Walks a ray from the camera (unit direction: east rx, north rn, up dy) down to the DEM surface.
+      function rayToTerrain(p, dem, rx, rn, dy) {
+        var kE0 = Math.cos(p.lat * D2R) * R * D2R, kN0 = R * D2R, camZ0 = p.alt + corrFor(p);
+        function hAt(t) { var gz0 = demZ(dem, p.lat + rn * t / kN0, p.lng + rx * t / kE0, true); return gz0 == null ? null : (camZ0 + dy * t) - gz0; }
+        var tPrev = 0, tHit = null;
+        for (var tt = 2; tt <= 700; tt += 2) {
+          var hh = hAt(tt); if (hh == null) return null;
+          if (hh <= 0) { var lo = tPrev, hi2 = tt; for (var it2 = 0; it2 < 18; it2++) { var mid = (lo + hi2) / 2, hm = hAt(mid); if (hm != null && hm > 0) lo = mid; else hi2 = mid; } tHit = (lo + hi2) / 2; break; }
+          tPrev = tt;
+        }
+        if (tHit == null) return null;
+        var la = p.lat + rn * tHit / kN0, ln = p.lng + rx * tHit / kE0;
+        return { pt: [ln, la, demZ(dem, la, ln)], t: tHit };
+      }
+      // Moves shapes that were placed with the old flat ground guess onto the terrain, as seen from this stop.
+      function snapToTerrain() {
+        var p = pending.L; if (!p) { say('No photo is loaded.', true); return; }
+        var dem = terrainReady(p) ? demFor(p) : null;
+        if (!dem) { say('Terrain is not ready for this stop yet. Wait a moment and try again.', true); return; }
+        var camH = drawCamH(p), kE0 = Math.cos(p.lat * D2R) * R * D2R, kN0 = R * D2R, moved = 0, lost = 0;
+        function tf(q) {
+          var e = (q[0] - p.lng) * kE0, n = (q[1] - p.lat) * kN0, len = Math.sqrt(e * e + n * n + camH * camH) || 1;
+          var th = rayToTerrain(p, dem, e / len, n / len, -camH / len);
+          if (!th) { lost++; return q; }
+          moved++; return th.pt;
+        }
+        drawn.forEach(function (f) {
+          var gm = f.geometry;
+          if (gm.type === 'Polygon') gm.coordinates = gm.coordinates.map(function (ring) { return ring.map(tf); });
+          else if (gm.type === 'LineString') gm.coordinates = gm.coordinates.map(tf);
+          else if (gm.type === 'Point') gm.coordinates = tf(gm.coordinates);
+        });
+        rebuildDrawn(); renderList();
+        say('Moved ' + moved + ' vertices onto the terrain as seen from ' + (p.stop || 'this stop') + (lost ? ' (' + lost + ' could not be placed and were left alone)' : '') + '. Press Save to tour to keep it.', true);
+      }
+      function groundHit(side, cx, cy) {
+        var s = sides[side]; if (!s || !s.pose) return null;
+        var rect = s.el.getBoundingClientRect();
+        var c = s.viewer.view().screenToCoordinates({ x: cx - rect.left, y: cy - rect.top });
+        if (!c) return null;
+        var dx = Math.sin(c.yaw) * Math.cos(c.pitch), dy = -Math.sin(c.pitch), dz = Math.cos(c.yaw) * Math.cos(c.pitch);
+        var demEarly = terrainReady(s.pose) ? demFor(s.pose) : null;
+        if (!demEarly && terrainOn && s.pose.alt != null && altCorr != null && demCache[demKey(s.pose)] && !demCache[demKey(s.pose)].failed) return { err: 'Terrain is still loading for this stop. Try again in a moment.' };
+        if (!demEarly && dy > -0.01) return { err: 'Click below the horizon: the ray has to reach the ground. (clicked pitch ' + (c.pitch * 180 / Math.PI).toFixed(1) + ' deg)' };
+        var p = s.pose;
+        var dem = terrainReady(p) ? demFor(p) : null;
+        if (dem && dy > 0.2) return { err: 'Click lower: that direction points above the ground.' };
+        if (dem) {
+          var rx = dx * Math.cos(p.heading * D2R) + dz * Math.sin(p.heading * D2R), rn = -dx * Math.sin(p.heading * D2R) + dz * Math.cos(p.heading * D2R);
+          var th = rayToTerrain(p, dem, rx, rn, dy);
+          if (th == null) return { err: 'The click does not reach the ground within 600 m of the camera (terrain). Click lower or closer.' };
+          return { pt: th.pt, dist: th.t };
+        }
+        var camH = drawCamH(p), t = camH / -dy;
+        if (t > 400 + camH * 3) return { err: 'That point is too far away to place reliably. Click closer to the camera.' };
+        var x = dx * t, z = dz * t, hd = p.heading * D2R, ch = Math.cos(hd), sh = Math.sin(hd);
+        var e = x * ch + z * sh, n = -x * sh + z * ch;
+        var pt = [p.lng + e / (Math.cos(p.lat * D2R) * R * D2R), p.lat + n / (R * D2R)];
+        if (p.alt != null && isFinite(p.alt)) pt.push(p.alt - camH);
+        return { pt: pt, dist: t * Math.sqrt(dx * dx + dz * dz) };
+      }
+      var toastEl = null, toastTimer = null;
+      function toast(msg, sticky) {
+        if (!toastEl) { toastEl = document.createElement('div'); toastEl.id = 'ov-toast'; document.body.appendChild(toastEl); }
+        clearTimeout(toastTimer);
+        if (!msg) { toastEl.style.display = 'none'; return; }
+        toastEl.textContent = msg; toastEl.style.display = 'block';
+        if (!sticky) toastTimer = setTimeout(function () { toastEl.style.display = 'none'; }, 9000);
+      }
+      function say(msg, loud) {
+        if (statusEl) statusEl.textContent = msg || '';
+        if (tbHint) tbHint.textContent = msg || '';
+        if (loud || matching) toast(msg || '', matching && !loud);
+      }
+      function onDown(side, e) { if (!drawMode) return; if (e.target.closest && e.target.closest('button,a,.hotspot-pin,#overlay-panel,#edit-tools-panel')) return; downPt = { x: e.clientX, y: e.clientY, side: side }; }
+      function onUp(side, e) {
+        if (!drawMode || !downPt || downPt.side !== side) return;
+        var moved = Math.abs(e.clientX - downPt.x) + Math.abs(e.clientY - downPt.y); downPt = null;
+        if (moved > 6) return;
+        var r = groundHit(side, e.clientX, e.clientY);
+        if (!r) { say('This photo has no heading, so it cannot be drawn on.'); return; }
+        if (r.err) { say(r.err); return; }
+        if (drawSide !== side) { cur = []; drawSide = side; }
+        say(r.dist.toFixed(1) + ' m from the camera');
+        if (drawMode === 'point' || drawMode === 'text') { var pp0 = newProps(drawMode === 'text' ? 'Text' : 'Point'); if (drawMode === 'text') { pp0.text = true; pp0.name = 'Text'; pp0['font-size'] = 16; pp0.stroke = '#ffffff'; focusLast = true; var st0 = sides[side] && sides[side].pose && sides[side].pose.stop; if (st0) pp0.only_stops = [st0]; } pp0._from = fromPose(); drawn.push({ type: 'Feature', properties: pp0, geometry: { type: 'Point', coordinates: r.pt } }); renderList(); }
+        else { var last = cur[cur.length - 1]; if (!last || Math.abs(last[0] - r.pt[0]) + Math.abs(last[1] - r.pt[1]) > 1e-8) cur.push(r.pt); }
+        rebuildDrawn();
+      }
+      function finishShape() {
+        if (drawMode === 'line' && cur.length > 1) drawn.push({ type: 'Feature', properties: withFrom(newProps('Line')), geometry: { type: 'LineString', coordinates: cur } });
+        else if (drawMode === 'polygon' && cur.length > 2) drawn.push({ type: 'Feature', properties: withFrom(newProps('Polygon')), geometry: { type: 'Polygon', coordinates: [cur.concat([cur[0]])] } });
+        cur = []; rebuildDrawn(); renderList();
+      }
+      var tb = null, tbHint = null;
+      function updateToolbar() {
+        if (!tb) {
+          tb = document.createElement('div'); tb.id = 'pano-draw-toolbar';
+          tb.addEventListener('click', function (e) { e.stopPropagation(); });
+          tb.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+          document.body.appendChild(tb);
+        }
+        tb.innerHTML = '';
+        tb.style.display = (drawMode && !(onLocalPreviewHost && document.getElementById('overlay-edit-host'))) ? 'flex' : 'none';
+        if (!drawMode) { tbHint = null; return; }
+        [['point', 'Point'], ['line', 'Line'], ['polygon', 'Polygon'], ['text', 'Text']].forEach(function (m) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = m[1];
+          if (drawMode === m[0]) b.className = 'on';
+          b.addEventListener('click', function () { if (drawMode !== m[0]) setDrawMode(m[0]); }); tb.appendChild(b);
+        });
+        [['Finish', finishShape], ['Undo', undo], ['Done', function () { setDrawMode(drawMode); }]].forEach(function (m) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = m[0]; b.addEventListener('click', m[1]); tb.appendChild(b);
+        });
+        tbHint = document.createElement('span'); tbHint.className = 'tb-hint';
+        tbHint.textContent = 'Click the ground. Enter finishes, Esc cancels, Backspace undoes.'; tb.appendChild(tbHint);
+      }
+      document.addEventListener('keydown', function (e) {
+        if (matching && e.key === 'Escape') { setMatching(false); e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); return; }
+        if (!drawMode) return;
+        var t = e.target, tag = t && t.tagName ? t.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'Escape') { if (cur.length) { cur = []; rebuildDrawn(); } else setDrawMode(drawMode); }
+        else if (e.key === 'Enter') finishShape();
+        else if (e.key === 'Backspace' || e.key === 'Delete') undo();
+        else return;
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      }, true);
+      function setDrawMode(m) {
+        if (m && m !== drawMode) finishShape();
+        drawMode = (m === drawMode) ? null : m; if (!drawMode) finishShape();
+        cur = []; rebuildDrawn();
+        if (drawMode) { selectedProps = null; hidePopup(); }
+        updateToolbar(); buildPanel();
+        Object.keys(sides).forEach(function (k) { if (sides[k]) if (sides[k].shield) sides[k].shield.style.display = (drawMode || matching) ? 'block' : 'none'; });
+      }
+      function undo() { if (cur.length) cur.pop(); else drawn.pop(); rebuildDrawn(); renderList(); }
+      function clearDrawn() { cur = []; drawn = []; rebuildDrawn(); renderList(); }
+      function exportFC() {
+        return { type: 'FeatureCollection', features: drawn.map(function (f) {
+          var pr = Object.assign({}, f.properties); delete pr._hidden;
+          var fr = pr._from; delete pr._from;
+          if (fr) { pr.from_stop = fr.stop; pr.from_lat = fr.lat; pr.from_lng = fr.lng; if (fr.alt != null) pr.from_alt = fr.alt; pr.from_heading = fr.heading; pr.from_height = fr.H; }
+          return { type: 'Feature', properties: pr, geometry: f.geometry };
+        }) };
+      }
+      function slugOf(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); }
+      function mapLinkFor() {
+        if (editing && editing.map_link) return editing.map_link;
+        var reg = mapReg(); if (!reg || !drawn.length) return null;
+        var g = drawn[0].properties && drawn[0].properties.group;
+        return g && drawn.every(function (f) { return f.properties && f.properties.group === g; }) && reg[g] ? g : null;
+      }
+      function saveToTour(nameBox, scope) {
+        if (!drawn.length) { say('Nothing to save yet.'); return; }
+        var label = String(nameBox.value || '').replace(/[^A-Za-z0-9 _\-().,]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Drawing';
+        var stop = sides.L && sides.L.pose ? sides.L.pose.stop : null;
+        if (scope === 'this' && !stop) { say('No stop is showing, so it cannot be tied to one.'); return; }
+        var keepStops = (scope === 'keep' && editing) ? editing.stops : null;
+        var stopsUsed = scope === 'this' ? [stop] : (scope === 'pick' ? pickStops.slice() : keepStops);
+        if (scope === 'pick' && !stopsUsed.length) { say('Tick at least one stop under Visible on.'); return; }
+        var file = slugOf(label) || 'drawing';
+        if (editing && label === editing.label) file = editing.name;
+        else if (scope === 'this') file = file + '_' + slugOf(stop);
+        var url = 'overlays/' + file + '.geojson';
+        var clash = layers.some(function (l) { return l.url === url && !l._drawn; });
+        if (clash && !(editing && editing.url === url)) { say('A saved layer already uses that name. Press Edit on it, or choose another layer name.'); return; }
+        say('Saving...');
+        fetch('/__save_pano_overlay', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: file, label: label, color: (drawn[0].properties && drawn[0].properties.stroke) || '#00e5ff', stops: stopsUsed,
+                                 replace_url: editing && editing.url !== url ? editing.url : null, map_link: mapLinkFor(), geojson: exportFC() }) })
+          .then(function (r) { if (!r.ok) throw new Error('server said ' + r.status); return r.json(); })
+          .then(function (j) {
+            // The shapes now live in the saved layer: clear the editable list and show the saved copy in its place.
+            var gone = [j.url]; if (editing && editing.url) gone.push(editing.url);
+            layers.slice().forEach(function (l) { if (gone.indexOf(l.url) >= 0) layers.splice(layers.indexOf(l), 1); });
+            drawn = []; cur = []; kindCount = {}; editing = null; saveNameVal = 'Drawing'; saveScopeVal = 'this'; selectedProps = null; hidePopup();
+            rebuildDrawn();
+            addLayer({ label: label, url: j.url, color: '#00e5ff', fill: 0.25, width: 3, max_dist: 1000, z_offset: 0, default_on: true, stops: stopsUsed || undefined, map_link: mapLinkFor() || undefined })
+              .then(function () { buildPanel(); say('Saved "' + label + '" (' + (stopsUsed ? stopsUsed.join(', ') : 'all stops') + '). Press Edit on the layer to change it. Publish the repo to share it.'); });
+          })
+          .catch(function (e) { say('Save to tour failed: ' + e.message); });
+      }
+      function downloadDrawn() {
+        var fc = exportFC();
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(fc, null, 2)], { type: 'application/geo+json' }));
+        a.download = 'drawn_overlay.geojson'; document.body.appendChild(a); a.click(); a.remove();
+      }
+
+
+      // ---- Match shapes to this view: click where the shapes' centre should be; only the compass bearing is used ---------
+      var matching = false;
+      function setMatching(on) {
+        matching = !!on;
+        Object.keys(sides).forEach(function (k) { if (sides[k] && sides[k].shield) sides[k].shield.style.display = (matching || drawMode) ? 'block' : 'none'; });
+        say(matching ? 'AUDIT: pan if you need to, then click where the centre of your shapes really is in this photo. Esc cancels.' : '', false);
+        if (!matching) toast('');
+      }
+      // Audit: you click where the centre of the shapes really is in this photo. Compared with where the viewer predicts it
+      // (from the shapes' positions, the DEM, and this stop's pose) the difference tells heading error from height error.
+      var lastAudit = null, auditHdgInput = null;
+      function applyAuditHeading() {
+        var a = lastAudit, p = pending.L; if (!a || !p || p.stop !== a.stop) return;
+        var typed = parseFloat(auditHdgInput && auditHdgInput.value); if (isFinite(typed)) a.newH = ((typed % 360) + 360) % 360;
+        fetch('/__save_heading', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site_id: a.stop, heading: a.newH, loc_photo: (typeof locPhotoFor === 'function' ? locPhotoFor(a.stop) : null) }) })
+          .then(function (res) {
+            if (!res.ok) throw new Error('save failed');
+            try { currentHeadingOffset = a.newH; headingIsKnown = true; updateHeadingDialDisplay(); syncSceneCacheHeading(a.stop, a.newH, true); if (typeof reloadStopIfLinksWaiting === 'function') reloadStopIfLinksWaiting(a.stop); if (typeof markDone === 'function') markDone(a.stop, true); if (typeof updateViewCone === 'function') updateViewCone(); } catch (e) { /* ok */ }
+            var np = Object.assign({}, p, { heading: a.newH }); setPose('L', np);
+            lastAudit = null; buildPanel(); say('Heading for ' + a.stop + ' saved: ' + a.newH.toFixed(1) + ' deg (was ' + a.oldH.toFixed(1) + ').', true);
+          }).catch(function () { say('Could not save the heading. Is the preview server running?', true); });
+      }
+      function doMatch(cx, cy) {
+        var sd = sides.L; setMatching(false);
+        if (!sd || !sd.pose) { say('This photo has no pose.', true); return; }
+        var p = sd.pose, rect = sd.el.getBoundingClientRect();
+        var c = sd.viewer.view().screenToCoordinates({ x: cx - rect.left, y: cy - rect.top }); if (!c) return;
+        var kE = Math.cos(p.lat * D2R) * R * D2R, kN = R * D2R, pts = [];
+        drawn.forEach(function (f) { var gm = f.geometry, rr = gm.type === 'Polygon' ? gm.coordinates[0] : (gm.type === 'LineString' ? gm.coordinates : [gm.coordinates]); rr.forEach(function (q) { pts.push(q); }); });
+        if (!pts.length) { say('There are no shapes to audit.', true); return; }
+        var ce = 0, cn = 0; pts.forEach(function (q) { ce += (q[0] - p.lng) * kE; cn += (q[1] - p.lat) * kN; }); ce /= pts.length; cn /= pts.length;
+        var dem = terrainReady(p) ? demFor(p) : null, gz = dem ? demZ(dem, p.lat + cn / kN, p.lng + ce / kE) : null;
+        var camZ = dem ? p.alt + corrFor(p) : null, up = gz != null ? gz - camZ : -camHOf(p, null);
+        var hor = Math.sqrt(ce * ce + cn * cn);
+        var predBear = (Math.atan2(ce, cn) / D2R + 360) % 360, predDep = Math.atan2(-up, hor) / D2R;
+        var clkBear = ((c.yaw + p.heading * D2R) / D2R % 360 + 360) % 360, clkDep = c.pitch / D2R;
+        var dB = ((clkBear - predBear + 540) % 360) - 180;
+        lastAudit = { stop: p.stop, oldH: p.heading, newH: ((p.heading - dB) % 360 + 360) % 360 };
+        say('AUDIT ' + (p.stop || '') + ': shapes centre is ' + hor.toFixed(0) + ' m away, ' + (-up).toFixed(0) + ' m below the camera (' + (gz != null ? 'terrain' : 'flat ground') +
+          '). Predicted bearing ' + predBear.toFixed(1) + ' deg, you clicked ' + clkBear.toFixed(1) + ' deg: difference ' + (dB >= 0 ? '+' : '') + dB.toFixed(1) +
+          ' deg (heading error if everything else is right). Predicted depression ' + predDep.toFixed(1) + ' deg, clicked ' + clkDep.toFixed(1) + ' deg: difference ' + (clkDep - predDep >= 0 ? '+' : '') + (clkDep - predDep).toFixed(1) + ' deg. If the shape was drawn at a stop with a correct heading, this stop\'s heading is off by the bearing difference: see Advanced for a one click fix.', true);
+        buildPanel();
+        try { console.log('OVERLAY AUDIT', JSON.stringify({ stop: p.stop, lat: p.lat, lng: p.lng, alt: p.alt, rel_alt: p.rel_alt, heading: p.heading, corr: altCorr, groundZ: gz, camZ: camZ, hor: hor, predBear: predBear, clkBear: clkBear, predDep: predDep, clkDep: clkDep,
+          dem: dem ? { valid: dem.valid, nodata: dem.nodata, min: dem.min, max: dem.max } : null })); } catch (e) { /* ok */ }
+      }
+
+      var listEl = null, kindCount = {};
+      function withFrom(pr) { pr._from = fromPose(); return pr; }
+      function fromPose() {
+        var p = sides.L && sides.L.pose; if (!p) return null;
+        return { lat: p.lat, lng: p.lng, alt: p.alt, heading: p.heading, stop: p.stop, H: drawCamH(p) };
+      }
+      function newProps(kind) { kindCount[kind] = (kindCount[kind] || 0) + 1; return { name: kind + ' ' + kindCount[kind], note: '', date: new Date().toISOString().slice(0, 10) }; }
+      function zoomTo(i) {
+        var s = sides.L; if (!s || !s.pose || !drawn[i]) return;
+        ensureDrawLayer();
+        var tmpLayer = { items: parseGeoJson({ type: 'FeatureCollection', features: [drawn[i]] }), z_offset: 0 };
+        var it = projectLayer(tmpLayer, s.pose)[0]; if (!it) return;
+        var ax = 0, ay = 0, az = 0;
+        it.rings[0].forEach(function (q) { var u = unit(q); ax += u.x; ay += u.y; az += u.z; });
+        var u = unit({ x: ax, y: ay, z: az }), v = s.viewer.view();
+        v.setYaw(Math.atan2(u.x, u.z)); v.setPitch(-Math.asin(Math.max(-1, Math.min(1, u.y))));
+      }
+      var featOpen = [], groupOpen = {}, groupStyle = {}, focusLast = false;
+      function renderList() {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        if (!drawn.length) { var e = document.createElement('div'); e.className = 'ov-empty'; e.textContent = 'Nothing drawn yet. Pick a tool above, then click the photo.'; listEl.appendChild(e); return; }
+        function featRow(f, i) {
+          var pr = f.properties || (f.properties = {});
+          var row = document.createElement('div'); row.className = 'ov-feat';
+          var top = document.createElement('div'); top.className = 'ov-feat-top';
+          var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !pr._hidden; cb.title = 'Show or hide';
+          cb.addEventListener('change', function () { pr._hidden = !cb.checked; rebuildDrawn(); });
+          var sw = document.createElement('span'); sw.className = 'ov-swatch'; sw.style.background = /^#[0-9a-f]{6}$/i.test(pr.stroke || '') ? pr.stroke : '#00e5ff';
+          var nm = document.createElement('input'); nm.type = 'text'; nm.className = 'nm'; nm.value = pr.name || ''; nm.placeholder = 'Name this shape';
+          nm.addEventListener('change', function () { pr.name = nm.value; refreshDrawn(); });
+          nm.addEventListener('keydown', function (e) { e.stopPropagation(); });
+          var mTxt = measureFeature(f);
+          var z = document.createElement('button'); z.type = 'button'; z.title = 'Turn the view to this shape'; z.textContent = 'Go to';
+          z.addEventListener('click', function () { zoomTo(i); });
+          var ed = document.createElement('button'); ed.type = 'button'; ed.title = 'Colour, note, thickness'; ed.textContent = featOpen.indexOf(f) >= 0 ? 'Style ▴' : 'Style ▾';
+          ed.addEventListener('click', function () { var k = featOpen.indexOf(f); if (k >= 0) featOpen.splice(k, 1); else featOpen.push(f); renderList(); });
+          var del = document.createElement('button'); del.type = 'button'; del.title = 'Delete this shape'; del.textContent = '✕';
+          del.addEventListener('click', function () { drawn.splice(i, 1); rebuildDrawn(); renderList(); });
+          if (pr.text) { nm.placeholder = 'Type your text'; nm.title = 'The text shown in the photo'; nm.addEventListener('input', function () { pr.name = nm.value; rebuildDrawn(); }); if (focusLast && i === drawn.length - 1) { focusLast = false; setTimeout(function () { try { nm.focus(); nm.select(); } catch (e) { /* ok */ } }, 30); } }
+          [cb, sw, nm].forEach(function (x) { top.appendChild(x); });
+          row.appendChild(top);
+          var sub = document.createElement('div'); sub.className = 'ov-feat-top'; sub.style.marginTop = '4px';
+          var kind = pr.text ? 'Text' : (f.geometry.type === 'Polygon' ? 'Polygon' : (f.geometry.type === 'LineString' ? 'Line' : 'Point'));
+          var info = document.createElement('span'); info.className = 'ov-meas'; info.style.flex = '1'; info.textContent = (mTxt ? (kind + ': ' + mTxt) : kind) + (pr.only_stops && pr.only_stops.length ? ' · only at ' + pr.only_stops.map(stopName).join(', ') : '');
+          [info, z, ed, del].forEach(function (x) { sub.appendChild(x); });
+          row.appendChild(sub);
+          if (featOpen.indexOf(f) >= 0) {
+            var nt = document.createElement('input'); nt.type = 'text'; nt.value = pr.note || ''; nt.placeholder = 'Note (shows when you click the shape)';
+            nt.addEventListener('change', function () { pr.note = nt.value; });
+            nt.addEventListener('keydown', function (e) { e.stopPropagation(); });
+            var st = document.createElement('div'); st.className = 'ov-style';
+            var col = document.createElement('input'); col.type = 'color'; col.value = /^#[0-9a-f]{6}$/i.test(pr.stroke || '') ? pr.stroke : '#00e5ff'; col.title = 'Color';
+            col.addEventListener('input', function () { pr.stroke = col.value; pr.fill = col.value; sw.style.background = col.value; rebuildDrawn(); });
+            var fl = document.createElement('input'); fl.type = 'range'; fl.min = '0'; fl.max = '0.8'; fl.step = '0.05'; fl.title = 'Fill opacity';
+            fl.value = pr['fill-opacity'] != null ? pr['fill-opacity'] : 0.25;
+            fl.addEventListener('input', function () { pr['fill-opacity'] = Number(fl.value); rebuildDrawn(); });
+            var wd = document.createElement('input'); wd.type = 'range'; wd.min = '1'; wd.max = '10'; wd.step = '1'; wd.title = 'Line width';
+            wd.value = pr['stroke-width'] != null ? pr['stroke-width'] : 3;
+            wd.addEventListener('input', function () { pr['stroke-width'] = Number(wd.value); rebuildDrawn(); });
+            var l1 = document.createElement('span'); l1.textContent = 'fill'; var l2 = document.createElement('span'); l2.textContent = 'line';
+            if (pr.text) {
+              var fz = document.createElement('input'); fz.type = 'range'; fz.min = '10'; fz.max = '48'; fz.step = '1'; fz.title = 'Text size'; fz.value = pr['font-size'] != null ? pr['font-size'] : 16;
+              fz.addEventListener('input', function () { pr['font-size'] = Number(fz.value); rebuildDrawn(); });
+              var l3 = document.createElement('span'); l3.textContent = 'size';
+              [col, l3, fz].forEach(function (x) { st.appendChild(x); });
+            } else [col, l1, fl, l2, wd].forEach(function (x) { st.appendChild(x); });
+            var ol2 = document.createElement('label'); ol2.className = 'ov-row'; ol2.style.fontSize = '12px';
+            var oc = document.createElement('input'); oc.type = 'checkbox'; oc.checked = !!(pr.only_stops && pr.only_stops.length);
+            oc.addEventListener('change', function () {
+              if (oc.checked) { var sid = (pr._from && pr._from.stop) || (pending.L && pending.L.stop); if (sid) pr.only_stops = [sid]; else oc.checked = false; }
+              else delete pr.only_stops;
+              rebuildDrawn(); renderList();
+            });
+            var ot = document.createElement('span'); ot.textContent = 'Only show at the stop it was placed on'; ol2.appendChild(oc); ol2.appendChild(ot);
+            row.appendChild(nt); row.appendChild(st); row.appendChild(ol2);
+          }
+          return row;
+        }
+        var seen = {}, order = [];
+        drawn.forEach(function (f, i) {
+          var g = f.properties && f.properties.group;
+          if (g) { if (!seen[g]) { seen[g] = []; order.push({ g: g }); } seen[g].push(i); } else order.push({ i: i });
+        });
+        order.forEach(function (it) {
+          if (it.g === undefined) { listEl.appendChild(featRow(drawn[it.i], it.i)); return; }
+          var idx = seen[it.g], g = it.g, fs = idx.map(function (k) { return drawn[k]; });
+          var box = document.createElement('div'); box.className = 'ov-grp';
+          var head = document.createElement('div'); head.className = 'ov-grp-head';
+          var open = groupOpen[g] === true;
+          var arrow = document.createElement('span'); arrow.textContent = open ? '▾' : '▸'; arrow.style.cursor = 'pointer';
+          var cb = document.createElement('input'); cb.type = 'checkbox'; cb.title = 'Show or hide all of these';
+          cb.checked = fs.some(function (f) { return !f.properties._hidden; });
+          cb.addEventListener('change', function () { fs.forEach(function (f) { f.properties._hidden = !cb.checked; }); rebuildDrawn(); renderList(); });
+          var sw = document.createElement('span'); sw.className = 'ov-swatch'; sw.style.background = /^#[0-9a-f]{6}$/i.test(fs[0].properties.stroke || '') ? fs[0].properties.stroke : '#ffcc00';
+          var nm = document.createElement('span'); nm.className = 'gname'; nm.textContent = g;
+          var ct = document.createElement('span'); ct.className = 'gcount'; ct.textContent = fs.length;
+          var tg = function () { groupOpen[g] = !open; renderList(); };
+          arrow.addEventListener('click', tg); nm.addEventListener('click', tg);
+          var sb = document.createElement('button'); sb.type = 'button'; sb.textContent = groupStyle[g] ? 'Style ▴' : 'Style ▾';
+          sb.addEventListener('click', function () { groupStyle[g] = !groupStyle[g]; renderList(); });
+          var dl = document.createElement('button'); dl.type = 'button'; dl.title = 'Remove all of these from the list'; dl.textContent = '✕';
+          dl.addEventListener('click', function () { drawn = drawn.filter(function (f) { return !(f.properties && f.properties.group === g); }); rebuildDrawn(); renderList(); });
+          [arrow, cb, sw, nm, ct, sb, dl].forEach(function (x) { head.appendChild(x); });
+          box.appendChild(head);
+          if (groupStyle[g]) {
+            var st = document.createElement('div'); st.className = 'ov-style'; st.style.padding = '0 6px 6px';
+            var p0 = fs[0].properties;
+            var col = document.createElement('input'); col.type = 'color'; col.value = /^#[0-9a-f]{6}$/i.test(p0.stroke || '') ? p0.stroke : '#ffcc00';
+            col.addEventListener('input', function () { fs.forEach(function (f) { f.properties.stroke = col.value; f.properties.fill = col.value; }); sw.style.background = col.value; rebuildDrawn(); });
+            var fl = document.createElement('input'); fl.type = 'range'; fl.min = '0'; fl.max = '0.8'; fl.step = '0.05'; fl.value = p0['fill-opacity'] != null ? p0['fill-opacity'] : 0.25;
+            fl.addEventListener('input', function () { fs.forEach(function (f) { f.properties['fill-opacity'] = Number(fl.value); }); rebuildDrawn(); });
+            var wd = document.createElement('input'); wd.type = 'range'; wd.min = '1'; wd.max = '10'; wd.step = '1'; wd.value = p0['stroke-width'] != null ? p0['stroke-width'] : 3;
+            wd.addEventListener('input', function () { fs.forEach(function (f) { f.properties['stroke-width'] = Number(wd.value); }); rebuildDrawn(); });
+            var l1 = document.createElement('span'); l1.textContent = 'fill'; var l2 = document.createElement('span'); l2.textContent = 'line';
+            [col, l1, fl, l2, wd].forEach(function (x) { st.appendChild(x); });
+            box.appendChild(st);
+          }
+          if (open) {
+            var body = document.createElement('div'); body.className = 'ov-grp-body';
+            idx.forEach(function (k) { body.appendChild(featRow(drawn[k], k)); });
+            box.appendChild(body);
+          }
+          listEl.appendChild(box);
+        });
+      }
+      function refreshDrawn()
+ { rebuildDrawn(); }
+      // Adds every single geometry of a GeoJSON object to the editable list. Returns how many shapes were added.
+      function ingestGeoJson(gj, base) {
+        var n = 0;
+        var take = function (g, props) {
+          if (!g) return;
+          if (g.type === 'MultiPoint') g.coordinates.forEach(function (c) { take({ type: 'Point', coordinates: c }, props); });
+          else if (g.type === 'MultiLineString') g.coordinates.forEach(function (c) { take({ type: 'LineString', coordinates: c }, props); });
+          else if (g.type === 'MultiPolygon') g.coordinates.forEach(function (c) { take({ type: 'Polygon', coordinates: c }, props); });
+          else if (g.type === 'GeometryCollection') (g.geometries || []).forEach(function (x) { take(x, props); });
+          else if (g.type === 'Point' || g.type === 'LineString' || g.type === 'Polygon') {
+            var pr = Object.assign({}, props || {});
+            if (pr.from_lat != null && pr.from_lng != null && pr.from_stop) {
+              pr._from = { stop: pr.from_stop, lat: Number(pr.from_lat), lng: Number(pr.from_lng), alt: pr.from_alt != null ? Number(pr.from_alt) : null, heading: Number(pr.from_heading), H: Number(pr.from_height) };
+              delete pr.from_stop; delete pr.from_lat; delete pr.from_lng; delete pr.from_alt; delete pr.from_heading; delete pr.from_height;
+            }
+            if (!pr.name && !pr.label) pr.name = base + ' ' + (++n); else n++;
+            drawn.push({ type: 'Feature', properties: pr, geometry: JSON.parse(JSON.stringify(g)) });
+          }
+        };
+        if (gj.type === 'FeatureCollection') (gj.features || []).forEach(function (f) { take(f.geometry, f.properties); });
+        else if (gj.type === 'Feature') take(gj.geometry, gj.properties); else take(gj, {});
+        return n;
+      }
+      // Pulls the features of an ArcGIS REST layer (FeatureServer/N or MapServer/N) around the current stop into the shape list.
+      function addFromRest(raw, done, label) {
+        var p = pending.L;
+        if (!p || p.lat == null) { done('Open a stop with a location first.'); return; }
+        var base = String(raw || '').trim().split('?')[0].replace(/\/+$/, '');
+        if (!/\/(FeatureServer|MapServer)\/\d+$/i.test(base)) { done('Paste a layer link that ends in /FeatureServer/0 or /MapServer/3 (a layer number at the end).'); return; }
+        var R = 6371008.8, dLat = 300 / (R * Math.PI / 180), dLng = 300 / (R * Math.PI / 180 * Math.cos(p.lat * Math.PI / 180));
+        var q = base + '/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&inSR=4326&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryEnvelope&geometry=' +
+          [p.lng - dLng, p.lat - dLat, p.lng + dLng, p.lat + dLat].join(',');
+        done('Fetching features within 300 m of this stop...');
+        fetch(q).then(function (r) { if (!r.ok) throw new Error('server answered ' + r.status); return r.json(); }).then(function (gj) {
+          if (gj && gj.error) throw new Error(gj.error.message || 'the server refused the query');
+          if (!gj || !gj.type) throw new Error('that server did not return GeoJSON (it may be an older server)');
+          var start = drawn.length, name = /\/([^\/]+)\/(FeatureServer|MapServer)\/\d+$/i.exec(base);
+          var n = ingestGeoJson(gj, label || (name ? name[1] : 'layer'));
+          var keys = ['name', 'label', 'title', 'apn', 'parcel', 'parcel_id', 'parcelid', 'parcel_number', 'parcelnumber', 'owner', 'owner_name', 'site_address', 'address', 'id', 'objectid'];
+          for (var i = start; i < drawn.length; i++) {
+            var pr = drawn[i].properties, low = {}, nm = null;
+            Object.keys(pr).forEach(function (k) { low[k.toLowerCase()] = pr[k]; });
+            if (/ \d+$/.test(String(low.name || '')) && String(low.name).indexOf(label || (name ? name[1] : 'layer')) === 0) delete low.name;
+            for (var j = 0; j < keys.length && !nm; j++) { var v = low[keys[j]]; if (v != null && String(v).trim() !== '') nm = String(v); }
+            drawn[i].properties = { group: label || (name ? name[1] : 'layer'), name: nm || pr.name || 'feature', stroke: '#ffcc00', fill: '#ffcc00', 'fill-opacity': 0.06, 'stroke-width': 2 };
+          }
+          rebuildDrawn(); renderList();
+          done(n ? ('Added ' + n + ' shape' + (n === 1 ? '' : 's') + '. Edit or save them below.') : 'No features inside 300 m of this stop.');
+        }).catch(function (e) { done('Could not load that layer: ' + e.message + '.'); });
+      }
+      function loadGeoJsonFile(file) {
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var n = ingestGeoJson(JSON.parse(rd.result), file.name.replace(/\.[^.]+$/, ''));
+            rebuildDrawn(); renderList(); say('Loaded ' + n + ' shapes from ' + file.name);
+          } catch (e) { say('Could not read that file: ' + e.message); }
+        };
+        rd.readAsText(file);
+      }
+      // Moves a saved layer's shapes into the editable list. Saving again writes the same file (and stops) back.
+      var editing = null, saveNameVal = 'Drawing', saveScopeVal = 'this';
+      function editLayer(layer) {
+        if (!layer || !layer.raw) return;
+        var start = drawn.length;
+        ingestGeoJson(layer.raw, layer.label || 'shape');
+        for (var i = start; i < drawn.length; i++) {
+          var pr = drawn[i].properties;
+          if (!pr.stroke) { pr.stroke = layer.color || '#ffcc00'; pr.fill = layer.color || '#ffcc00'; }
+          if (pr['fill-opacity'] == null) pr['fill-opacity'] = layer.fill != null ? layer.fill : 0.25;
+          if (pr['stroke-width'] == null) pr['stroke-width'] = layer.width || 3;
+        }
+        var ix = layers.indexOf(layer); if (ix >= 0) layers.splice(ix, 1);
+        var m = /([^\/]+)\.geojson$/i.exec(layer.url || '');
+        editing = { name: m ? m[1] : 'drawn', url: layer.url, stops: layer.stops || null, label: layer.label || (m ? m[1] : 'Drawing'), map_link: layer.map_link || null };
+        saveNameVal = editing.label; saveScopeVal = editing.stops ? 'pick' : 'all'; pickStops = editing.stops ? editing.stops.slice() : [];
+        rebuildDrawn(); buildPanel();
+        say('Editing "' + editing.label + '". Change the shapes, then press Save to tour.');
+      }
+
+      function normId(x) { return String(x).trim().toLowerCase().replace(/[\s-]+/g, '_'); }
+      function allStops() { try { return (typeof tourSiteOptions !== 'undefined' && tourSiteOptions) ? tourSiteOptions : []; } catch (e) { return []; } }
+      function stopName(id) { var o = allStops(); for (var i = 0; i < o.length; i++) if (normId(o[i].site_id) === normId(id)) return o[i].display_name || String(id); return String(id); }
+      function stopsText(l) {
+        if (!l.stops || !l.stops.length) return 'All stops';
+        var nm = l.stops.map(stopName); return nm.length > 4 ? nm.slice(0, 3).join(', ') + ' +' + (nm.length - 3) + ' more' : nm.join(', ');
+      }
+      function mapReg() { return window.mapOverlayRegistry || null; }
+      function toggleMapLayer(name, on) {
+        try {
+          var reg = mapReg(), l = reg && reg[name];
+          if (!l || typeof siteMap === 'undefined' || !siteMap) return;
+          if (on && !siteMap.hasLayer(l)) siteMap.addLayer(l);
+          if (!on && siteMap.hasLayer(l)) siteMap.removeLayer(l);
+        } catch (e) { /* map not ready */ }
+      }
+      function mapToggled(name, on) {
+        var changed = false;
+        layers.forEach(function (l) { if (l.map_link === name && l.visible !== on) { l.visible = on; changed = true; } });
+        if (changed) { refresh(); buildPanel(); }
+      }
+      function syncFromMap() {
+        var reg = mapReg(); if (!reg) return;
+        var changed = false;
+        layers.forEach(function (l) { if (l.map_link && reg[l.map_link]) { var on = !!reg[l.map_link]._map; if (l.visible !== on) { l.visible = on; changed = true; } } });
+        if (changed) { refresh(); buildPanel(); }
+      }
+      var pickStops = [], layerTypeOpen = {};
+      function layerType(l) {
+        var k = {}; (l.items || []).forEach(function (it) { var t = it.kind === 'point' ? (it.props && it.props.text ? 'text' : 'point') : it.kind; k[t] = 1; });
+        var ks = Object.keys(k); if (ks.length !== 1) return 'Mixed';
+        return ks[0] === 'poly' ? 'Polygons' : ks[0] === 'line' ? 'Lines' : ks[0] === 'text' ? 'Text' : 'Points';
+      }
+      function persistLayer(layer, fields) {
+        try { fetch('/__set_pano_overlay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ url: layer.url }, fields)) }); } catch (e) { /* preview only */ }
+      }
+      function stopIcon(o) {
+        try {
+          var p = o.overview ? HOME_PATH : o.platform === 'aerial' ? AIRPLANE_PATH : o.platform === 'float' ? BOAT_PATH : o.kind === 'pdf' ? DOC_PATH : null;
+          return p ? stopIconSvg(p, 13, 'stop type') : '';
+        } catch (e) { return ''; }
+      }
+      var openSec = { layers: true, draw: true, shapes: true, adv: false, save: true };
+      function openSecDefault() { if (openSec.adv === undefined) openSec.adv = false; }
+      try { var _o = JSON.parse(localStorage.getItem('panoOverlaySections') || 'null'); if (_o) Object.assign(openSec, _o); } catch (e) { /* storage unavailable */ }
+      function section(key, title, hostEl) {
+        var d = document.createElement('details'); d.className = 'ov-sec'; d.open = !!openSec[key];
+        d.addEventListener('toggle', function () { openSec[key] = d.open; try { localStorage.setItem('panoOverlaySections', JSON.stringify(openSec)); } catch (e) { /* ok */ } });
+        var sm = document.createElement('summary'); sm.textContent = title; d.appendChild(sm);
+        hostEl.appendChild(d); return d;
+      }
+      function btnRow(items, parent) {
+        var row = document.createElement('div'); row.className = 'ov-btnrow';
+        items.forEach(function (m) { var b = document.createElement('button'); b.type = 'button'; b.textContent = m[0]; if (m[2]) b.className = 'on'; b.addEventListener('click', m[1]); row.appendChild(b); });
+        parent.appendChild(row); return row;
+      }
+      function buildDrawSections(host) {
+        function card(title) { var c = document.createElement('div'); c.className = 'ov-card'; var h = document.createElement('h4'); h.textContent = title; c.appendChild(h); host.appendChild(c); return c; }
+        // 1. Draw
+        var dc = card('1. Draw');
+        var tools = document.createElement('div'); tools.className = 'ov-tools';
+        [['point', '●', 'Point'], ['line', '╱', 'Line'], ['polygon', '⬠', 'Polygon'], ['text', 'T', 'Text']].forEach(function (t) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'ov-tool' + (drawMode === t[0] ? ' on' : '');
+          b.innerHTML = '<span class="ic">' + t[1] + '</span>' + t[2];
+          b.addEventListener('click', function () { setDrawMode(t[0]); });
+          tools.appendChild(b);
+        });
+        dc.appendChild(tools);
+        var help = document.createElement('div'); help.className = 'ov-help';
+        help.textContent = drawMode === 'text' ? 'Click where the text goes, then type it in the box below.' : drawMode === 'point' ? 'Click the photo where the point goes.' :
+          drawMode ? 'Click the ground to add corners. When finished press Finish, or hit Enter.' : 'Pick a tool, then click on the ground in the photo.';
+        dc.appendChild(help);
+        if (drawMode) {
+          var lv = document.createElement('div'); lv.className = 'ov-live';
+          [['Undo', undo, ''], ['Finish shape', finishShape, 'go'], ['Stop drawing', function () { setDrawMode(drawMode); }, '']].forEach(function (m) {
+            var b = document.createElement('button'); b.type = 'button'; b.textContent = m[0]; if (m[2]) b.className = m[2]; b.addEventListener('click', m[1]); lv.appendChild(b);
+          });
+          dc.appendChild(lv);
+        }
+        statusEl = document.createElement('div'); statusEl.className = 'ov-help'; statusEl.style.color = '#9fe'; statusEl.textContent = '';
+        dc.appendChild(statusEl);
+        // Add from a map layer (the same list as the minimap Map Layers button)
+        var ac = card('Add from a map layer');
+        var mapOv = [];
+        var sel = document.createElement('select'); sel.style.cssText = 'width:100%;background:#0e1b33;color:#fff;border:1px solid #019fc4;border-radius:3px;padding:5px;';
+        function fillSel() {
+          try { mapOv = ((typeof pendingMapData !== 'undefined' && pendingMapData && pendingMapData.overlays) || []).filter(function (o) { return o && o.url && o.type === 'feature'; }); } catch (e) { mapOv = []; }
+          var keep = sel.value; sel.innerHTML = '';
+          var o0 = document.createElement('option'); o0.value = ''; o0.textContent = mapOv.length ? 'Choose a layer from the minimap...' : 'No feature layers on the minimap'; sel.appendChild(o0);
+          mapOv.forEach(function (o, i) { var op = document.createElement('option'); op.value = String(i); op.textContent = o.label || o.url; sel.appendChild(op); });
+          if (keep !== '' && mapOv[Number(keep)]) sel.value = keep;
+        }
+        fillSel(); sel.addEventListener('mousedown', fillSel); sel.addEventListener('focus', fillSel);
+        ac.appendChild(sel);
+        var ri = document.createElement('input'); ri.type = 'text'; ri.placeholder = 'or paste a link ending in /FeatureServer/0'; ri.style.cssText = 'width:100%;box-sizing:border-box;margin-top:6px;background:#0e1b33;color:#fff;border:1px solid #019fc4;border-radius:3px;padding:5px;';
+        ri.addEventListener('keydown', function (e) { e.stopPropagation(); });
+        ac.appendChild(ri);
+        var rmsg = document.createElement('div'); rmsg.className = 'ov-meas';
+        btnRow([['Fetch features near this stop', function () {
+          var url = sel.value !== '' ? mapOv[Number(sel.value)].url : ri.value;
+          var lbl = sel.value !== '' ? (mapOv[Number(sel.value)].label || '') : '';
+          addFromRest(url, function (m) { rmsg.textContent = m; }, lbl);
+        }]], ac);
+        ac.appendChild(rmsg);
+        // 2. Shapes
+        var sc0 = card('2. Your shapes');
+        listEl = document.createElement('div'); listEl.className = 'ov-list'; sc0.appendChild(listEl); renderList(); highlightRow();
+        // 3. Save
+        if (onLocalPreviewHost) {
+          var vc = card('3. Save to tour');
+          var f1 = document.createElement('label'); f1.className = 'ov-field'; f1.textContent = 'Layer name';
+          var nb = document.createElement('input'); nb.type = 'text'; nb.value = saveNameVal; nb.maxLength = 60;
+          nb.addEventListener('keydown', function (e) { e.stopPropagation(); });
+          nb.addEventListener('input', function () { saveNameVal = nb.value; });
+          f1.appendChild(nb); vc.appendChild(f1);
+          var f2 = document.createElement('label'); f2.className = 'ov-field'; f2.textContent = 'Visible on';
+          var sc = document.createElement('select');
+          [['all', 'All stops'], ['this', 'This stop only'], ['pick', 'Choose stops...']].forEach(function (o) {
+            var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sc.appendChild(op); });
+          if (saveScopeVal === 'keep') saveScopeVal = 'pick';
+          sc.value = saveScopeVal;
+          f2.appendChild(sc); vc.appendChild(f2);
+          var pk = document.createElement('div'); pk.style.display = saveScopeVal === 'pick' ? 'block' : 'none'; vc.appendChild(pk);
+          function drawPick() {
+            pk.innerHTML = '';
+            var ops = allStops();
+            if (!ops.length) { pk.textContent = 'No stop list available.'; return; }
+            var rw = document.createElement('div'); rw.className = 'ov-btnrow';
+            function mkb(t, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', fn); rw.appendChild(b); }
+            mkb('All', function () { pickStops = ops.map(function (o) { return o.site_id; }); drawPick(); });
+            mkb('None', function () { pickStops = []; drawPick(); });
+            mkb('This stop', function () { var p = pending.L; pickStops = p ? [p.stop] : []; drawPick(); });
+            function addWhere(fn) { ops.forEach(function (o) { if (fn(o) && !pickStops.some(function (x) { return normId(x) === normId(o.site_id); })) pickStops.push(o.site_id); }); drawPick(); }
+            mkb('+ Overviews', function () { addWhere(function (o) { return !!o.overview; }); });
+            mkb('+ Drone', function () { addWhere(function (o) { return !o.overview && o.platform === 'aerial'; }); });
+            mkb('+ Ground', function () { addWhere(function (o) { return !o.overview && o.platform !== 'aerial' && o.platform !== 'float' && o.kind !== 'pdf'; }); });
+            pk.appendChild(rw);
+            var rg = document.createElement('div'); rg.className = 'ov-btnrow'; rg.style.alignItems = 'center';
+            var fa = document.createElement('select'), fb = document.createElement('select');
+            [fa, fb].forEach(function (x) { x.style.cssText = 'flex:1;min-width:0;background:#0e1b33;color:#fff;border:1px solid #019fc4;border-radius:3px;padding:3px;'; ops.forEach(function (o, i) { var op = document.createElement('option'); op.value = i; op.textContent = (i + 1) + '. ' + (o.display_name || o.site_id); x.appendChild(op); }); });
+            fb.value = String(ops.length - 1);
+            var go = document.createElement('button'); go.type = 'button'; go.textContent = 'Add range';
+            go.addEventListener('click', function () { var i1 = Number(fa.value), i2 = Number(fb.value); if (i1 > i2) { var t = i1; i1 = i2; i2 = t; } for (var k = i1; k <= i2; k++) if (pickStops.indexOf(ops[k].site_id) < 0) pickStops.push(ops[k].site_id); drawPick(); });
+            var lb = document.createElement('span'); lb.textContent = 'to'; rg.appendChild(fa); rg.appendChild(lb); rg.appendChild(fb); rg.appendChild(go); pk.appendChild(rg);
+            var bx = document.createElement('div'); bx.style.cssText = 'max-height:150px;overflow-y:auto;border:1px solid rgba(1,159,196,0.4);border-radius:4px;padding:3px;margin:4px 0;';
+            ops.forEach(function (o, i) {
+              var r = document.createElement('label'); r.className = 'ov-row'; r.style.padding = '1px 0';
+              var c = document.createElement('input'); c.type = 'checkbox'; c.checked = pickStops.some(function (x) { return normId(x) === normId(o.site_id); });
+              c.addEventListener('change', function () { pickStops = pickStops.filter(function (x) { return normId(x) !== normId(o.site_id); }); if (c.checked) pickStops.push(o.site_id); cnt.textContent = pickStops.length + ' of ' + ops.length + ' stops selected'; });
+              var ic = document.createElement('span'); ic.style.cssText = 'width:15px;display:inline-flex;justify-content:center;'; ic.innerHTML = stopIcon(o);
+              var t = document.createElement('span'); t.textContent = (i + 1) + '. ' + (o.display_name || o.site_id);
+              r.appendChild(c); r.appendChild(ic); r.appendChild(t); bx.appendChild(r);
+            });
+            pk.appendChild(bx);
+            var cnt = document.createElement('div'); cnt.className = 'ov-meas'; cnt.textContent = pickStops.length + ' of ' + ops.length + ' stops selected'; pk.appendChild(cnt);
+          }
+          sc.addEventListener('change', function () {
+            saveScopeVal = sc.value; pk.style.display = sc.value === 'pick' ? 'block' : 'none';
+            if (sc.value === 'pick') { if (!pickStops.length && pending.L) pickStops = [pending.L.stop]; drawPick(); }
+          });
+          if (saveScopeVal === 'pick') drawPick();
+          var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'ov-save'; sb.textContent = editing ? 'Save changes to "' + editing.label + '"' : 'Save to tour';
+          sb.addEventListener('click', function () { saveToTour(nb, sc.value); });
+          vc.appendChild(sb);
+        }
+      }
+      // Saved layers, file tools and settings, below the drawing steps
+      function buildLowerSections(host, here, withEdit, layersOnly) {
+        var have = layers.filter(function (l) { return ((l.items && l.items.length) || l._drawn) && (!l._drawn && (withEdit ? true : here(l))); });
+        if (have.length) {
+          var lc = document.createElement('div'); lc.className = 'ov-card';
+          var h = document.createElement('h4'); h.textContent = withEdit ? 'All saved layers in this tour' : 'Layers on this photo'; lc.appendChild(h);
+          function addRow(layer, into) {
+            var row = document.createElement('label'); row.className = 'ov-row';
+            var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!layer.visible;
+            cb.addEventListener('change', function () { layer.visible = cb.checked; refresh(); if (layer.map_link) toggleMapLayer(layer.map_link, cb.checked); });
+            var sw = document.createElement('span'); sw.className = 'ov-swatch'; sw.style.background = layer.color || '#ffcc00';
+            var tx = document.createElement('span'); tx.textContent = layer.label || layer.url; tx.style.flex = '1';
+            row.appendChild(cb); row.appendChild(sw); row.appendChild(tx);
+            var stopsLine = null;
+            if (withEdit) { stopsLine = document.createElement('div'); stopsLine.className = 'ov-meas'; stopsLine.style.marginLeft = '44px'; stopsLine.textContent = 'On: ' + stopsText(layer) + (here(layer) ? '' : ' (not on this stop)'); }
+            if (withEdit && onLocalPreviewHost && !layer._drawn && layer.raw) {
+              var eb = document.createElement('button'); eb.type = 'button'; eb.textContent = 'Edit'; eb.className = 'ov-editbtn';
+              eb.title = 'Move this layer\'s shapes into the list above so you can change them';
+              eb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); editLayer(layer); });
+              row.appendChild(eb);
+            }
+            into.appendChild(row); if (stopsLine) into.appendChild(stopsLine);
+            var ol = document.createElement('div'); ol.className = 'ov-meas'; ol.style.cssText = 'margin-left:44px;display:flex;gap:12px;flex-wrap:wrap;';
+            function opt(txt, checked, fn, tip) { var l = document.createElement('label'); l.style.cssText = 'cursor:pointer;display:flex;align-items:center;gap:4px;'; l.title = tip || ''; var c = document.createElement('input'); c.type = 'checkbox'; c.checked = checked; c.addEventListener('change', function () { fn(c.checked); }); var t = document.createElement('span'); t.textContent = txt; l.appendChild(c); l.appendChild(t); ol.appendChild(l); }
+            var persist = withEdit && onLocalPreviewHost && !layer._drawn;
+            opt('Labels', layer.labels !== false, function (v) { layer.labels = v; refresh(); if (persist) persistLayer(layer, { labels: v }); }, 'Show the names and measurements of this layer in the photo');
+            if (persist) opt('Show on load', layer.default_on !== false && layer.default_on !== 0, function (v) { layer.default_on = v; persistLayer(layer, { default_on: v }); }, 'Whether this layer is switched on when the tour opens');
+            if (persist && mapReg()) {
+              var lk = document.createElement('label'); lk.style.cssText = 'display:flex;align-items:center;gap:4px;width:100%;';
+              var lt = document.createElement('span'); lt.textContent = 'Minimap layer:';
+              var ls = document.createElement('select'); ls.style.cssText = 'flex:1;min-width:0;background:#0e1b33;color:#fff;border:1px solid #019fc4;border-radius:3px;padding:2px;font-size:11px;';
+              var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'not linked'; ls.appendChild(o0);
+              Object.keys(mapReg()).forEach(function (n) { var op = document.createElement('option'); op.value = n; op.textContent = n; ls.appendChild(op); });
+              ls.value = layer.map_link || '';
+              ls.addEventListener('change', function () { layer.map_link = ls.value || undefined; persistLayer(layer, { map_link: ls.value }); if (layer.map_link) syncFromMap(); });
+              lk.title = 'Link this layer to a minimap layer so one checkbox controls both';
+              lk.appendChild(lt); lk.appendChild(ls); ol.appendChild(lk);
+            }
+            into.appendChild(ol);
+          }
+          var TYPES = ['Polygons', 'Lines', 'Points', 'Text', 'Mixed'], byType = {};
+          have.forEach(function (l) { var t = layerType(l); (byType[t] = byType[t] || []).push(l); });
+          TYPES.forEach(function (t) {
+            var arr = byType[t]; if (!arr) return;
+            var open = layerTypeOpen[t] !== false;
+            var gh = document.createElement('div'); gh.style.cssText = 'display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:bold;margin:6px 0 2px;font-size:12px;';
+            gh.innerHTML = '<span>' + (open ? '▾' : '▸') + '</span><span>' + t + '</span><span style="color:#9ff3ff;font-weight:normal;">' + arr.length + '</span>';
+            gh.addEventListener('click', function () { layerTypeOpen[t] = !open; buildPanel(); });
+            lc.appendChild(gh);
+            if (open) arr.forEach(function (l) { addRow(l, lc); });
+          });
+          var orow = document.createElement('div'); orow.className = 'ov-opacity'; orow.innerHTML = '<span>Opacity</span>';
+          var sl = document.createElement('input'); sl.type = 'range'; sl.min = '0.2'; sl.max = '1'; sl.step = '0.05'; sl.value = String(globalOpacity);
+          sl.addEventListener('input', function () { globalOpacity = Number(sl.value); refresh(); });
+          orow.appendChild(sl); lc.appendChild(orow);
+          host.appendChild(lc);
+        }
+        if (layersOnly) return;
+        var more = document.createElement('details'); more.className = 'ov-more'; more.open = !!openSec.more;
+        more.addEventListener('toggle', function () { openSec.more = more.open; try { localStorage.setItem('panoOverlaySections', JSON.stringify(openSec)); } catch (e) { /* ok */ } });
+        var sm = document.createElement('summary'); sm.textContent = 'More: files and settings'; more.appendChild(sm);
+        var ld = document.createElement('label'); ld.className = 'ov-load'; ld.textContent = 'Load GeoJSON ';
+        var fi = document.createElement('input'); fi.type = 'file'; fi.accept = '.geojson,.json,application/geo+json,application/json'; fi.style.display = 'none';
+        fi.addEventListener('change', function () { if (fi.files[0]) loadGeoJsonFile(fi.files[0]); fi.value = ''; });
+        ld.appendChild(fi);
+        var r2 = btnRow([['Download GeoJSON', downloadDrawn], ['Clear all shapes', clearDrawn]], more); r2.appendChild(ld);
+        var mrow = document.createElement('label'); mrow.className = 'ov-row';
+        var mcb = document.createElement('input'); mcb.type = 'checkbox'; mcb.checked = showMeas;
+        mcb.addEventListener('change', function () { showMeas = mcb.checked; refresh(); });
+        var mtx = document.createElement('span'); mtx.textContent = 'Label shapes with length and area'; mrow.appendChild(mcb); mrow.appendChild(mtx); more.appendChild(mrow);
+        var mr = document.createElement('label'); mr.className = 'ov-row';
+        var mcb2 = document.createElement('input'); mcb2.type = 'checkbox'; mcb2.checked = mapShow;
+        mcb2.addEventListener('change', function () { mapShow = mcb2.checked; syncMiniMap(); });
+        var mtx2 = document.createElement('span'); mtx2.textContent = 'Show shapes on the minimap'; mr.appendChild(mcb2); mr.appendChild(mtx2); more.appendChild(mr);
+        var cf = document.createElement('label'); cf.className = 'ov-field'; cf.textContent = 'Height adjustment for this stop (m). Use if shapes sit too near or too far.';
+        var ci = document.createElement('input'); ci.type = 'number'; ci.step = '0.5';
+        ci.value = pending.L ? (Math.round(corrFor(pending.L) * 10) / 10) : '';
+        ci.addEventListener('keydown', function (e) { e.stopPropagation(); });
+        ci.addEventListener('input', function () { var v = parseFloat(ci.value); var p = pending.L; if (!p) return; if (isFinite(v)) { var d = v - altCorr; if (Math.abs(d) < 1e-9) delete stopAdj[p.stop]; else stopAdj[p.stop] = d; saveTerrain(); refresh(); } });
+        cf.appendChild(ci); more.appendChild(cf);
+        btnRow([['Reset this stop to ' + altCorr + ' m', function () { if (pending.L) { delete stopAdj[pending.L.stop]; saveTerrain(); buildPanel(); refresh(); } }]], more);
+        host.appendChild(more);
+      }
+
+      function updateHint() {
+        if (!hint) return;
+        var any = Object.keys(sides).some(function (k) { return sides[k] && sides[k].pose; });
+        hint.style.display = !any ? 'block' : 'none';
+      }
+
+      function addLayer(def) {
+        if (!def || !def.url) return Promise.resolve();
+        if (layers.some(function (l) { return l.url === def.url; })) return Promise.resolve();
+        var layer = Object.assign({ visible: def.default_on !== false && def.default_on !== 0, proj: {}, items: [] }, def);
+        layers.push(layer);
+        return fetch(def.url, { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('missing');
+          return r.json();
+        }).then(function (gj) {
+          layer.raw = gj;
+          layer.items = parseGeoJson(gj); layer.proj = {};
+          if (layer.map_link) { try { syncFromMap(); } catch (e) { /* map not ready */ } }
+          buildPanel();
+          refresh();
+        }).catch(function () {
+          layers.splice(layers.indexOf(layer), 1);
+          buildPanel();
+        });
+      }
+
+      function load() {
+        if (loadedOnce) return;
+        loadedOnce = true;
+        try { buildPanel(); } catch (e) { /* control bar not ready */ }
+        fetch('pano_overlays.json', { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('none');
+          return r.json();
+        }).then(function (cfg) {
+          var list = Array.isArray(cfg) ? cfg : (cfg.overlays || []);
+          if (!Array.isArray(cfg) && cfg.camera_height != null) cameraHeight = Number(cfg.camera_height) || 1.7;
+          return Promise.all(list.map(addLayer));
+        }).catch(function () { /* this repo has no photo overlays */ });
+      }
+
+      function placePanel() {
+        try {
+          var p = JSON.parse(localStorage.getItem('panoOverlayPos') || 'null');
+          if (p && isFinite(p.left) && isFinite(p.top)) {
+            panel.style.left = Math.max(0, Math.min(p.left, window.innerWidth - 120)) + 'px';
+            panel.style.top = Math.max(0, Math.min(p.top, window.innerHeight - 60)) + 'px';
+            panel.style.bottom = 'auto'; panel.style.right = 'auto';
+          }
+        } catch (e) { /* default spot */ }
+      }
+      function buildPanel() {
+        var curStop = pending.L ? pending.L.stop : null;
+        var here = function (l) { return !(l.stops && l.stops.length) || l.stops.indexOf(curStop) >= 0; };
+        if (!btn) {
+          var bar = document.getElementById('control-bar-buttons');
+          if (!bar) return;
+          btn = document.createElement('button');
+          btn.id = 'overlay-btn'; btn.type = 'button'; btn.className = 'ctrl-btn';
+          btn.innerHTML = '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span><span class="lbl">Overlays</span>';
+          var anchor = document.getElementById('map-toggle-btn');
+          if (anchor && anchor.nextSibling) bar.insertBefore(btn, anchor.nextSibling); else bar.appendChild(btn);
+          panel = document.createElement('div');
+          panel.id = 'overlay-panel';
+          document.body.appendChild(panel);
+          placePanel();
+          btn.addEventListener('click', function (e) { e.stopPropagation(); panel.classList.toggle('open'); btn.classList.toggle('active', panel.classList.contains('open')); });
+          panel.addEventListener('click', function (e) { e.stopPropagation(); });
+          /* panel stays open until you press X or the Overlays button */
+        }
+        btn.style.display = 'inline-block';
+        panel.innerHTML = '';
+        // Header: drag to move, X to close
+        var head = document.createElement('div'); head.className = 'ov-head';
+        var ttl = document.createElement('span'); ttl.textContent = 'Photo overlays'; head.appendChild(ttl);
+        var cl = document.createElement('button'); cl.type = 'button'; cl.textContent = '✕'; cl.title = 'Close';
+        cl.addEventListener('click', function () { panel.classList.remove('open'); btn.classList.remove('active'); });
+        head.appendChild(cl);
+        var dragP = null;
+        head.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('button')) return;
+          var r = panel.getBoundingClientRect(); dragP = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+          try { head.setPointerCapture(e.pointerId); } catch (x) { /* ok */ }
+        });
+        head.addEventListener('pointermove', function (e) {
+          if (!dragP) return;
+          panel.style.left = Math.max(0, Math.min(e.clientX - dragP.dx, window.innerWidth - 120)) + 'px';
+          panel.style.top = Math.max(0, Math.min(e.clientY - dragP.dy, window.innerHeight - 60)) + 'px';
+          panel.style.bottom = 'auto'; panel.style.right = 'auto';
+        });
+        head.addEventListener('pointerup', function () {
+          if (!dragP) return; dragP = null;
+          try { localStorage.setItem('panoOverlayPos', JSON.stringify({ left: parseFloat(panel.style.left), top: parseFloat(panel.style.top) })); } catch (e) { /* ok */ }
+        });
+        panel.appendChild(head);
+        var body = document.createElement('div'); body.className = 'ov-body'; panel.appendChild(body);
+        if (!drawLayer) ensureDrawLayer();
+        var editHost = onLocalPreviewHost ? document.getElementById('overlay-edit-host') : null;
+        if (editHost) {
+          var esc = document.getElementById('edit-scroll'), st0 = esc ? esc.scrollTop : 0;
+          editHost.innerHTML = '';
+          buildDrawSections(editHost);
+          buildLowerSections(editHost, here, true, false);
+          var og = document.getElementById('overlay-group'); if (og && og.style.display !== '') og.style.display = '';
+          if (esc) esc.scrollTop = st0;
+          buildLowerSections(body, here, false, true);
+          var nt = document.createElement('div'); nt.className = 'ov-help'; nt.textContent = 'Draw, edit and save shapes in Editing tools, Overlays tab.';
+          body.appendChild(nt);
+          btnRow([['Open Overlays tab', function () { var tb = document.querySelector('.edit-tab[data-tab="overlay-group"]'); if (tb) tb.click(); }]], body);
+        } else {
+          buildLowerSections(body, here, false, true);
+        }
+        hint = document.createElement('div');
+        hint.className = 'ov-hint';
+        hint.textContent = 'This photo has no heading yet, so overlays cannot be placed on it.';
+        body.appendChild(hint);
+        updateHint();
+      }
+
+      return { attach: function (s, v, e) { return attach(s, v, e); }, setPose: setPose, refresh: refresh, load: load,
+               paint: function (side, ctx, w, h, ls) { var sd = sides[side]; if (sd && sd.pose) { try { drawCore(sd, side, ctx, w, h, ls || 1); } catch (e) { /* skip overlay */ } } },
+               addLayer: addLayer, _doMatch: doMatch, _setDrawn: function (a) { drawn = a; }, _say: function () { return statusEl; }, _pick: pickAt, _edit: editLayer, _drawn: function () { return drawn; }, _hit: groundHit, setHeading: function (stop, h) { var p = pending.L; if (!p || !(h >= 0) || (stop && p.stop && p.stop !== stop) || Math.abs(p.heading - h) < 1e-9) return; pending.L = Object.assign({}, p, { heading: h }); if (sides.L) sides.L.pose = pending.L; refresh(); }, _snap: snapToTerrain, mapToggled: mapToggled, syncFromMap: syncFromMap, _rebuild: function () { rebuildDrawn(); }, _rest: addFromRest, _terrain: function () { return { corr: altCorr }; }, _meas: measureFeature, _layers: layers, _parse: parseGeoJson, _project: projectLayer };
+    })();
+    function currentStopId() {
+      var t = null;
+      try { t = (typeof activeTourSiteId !== 'undefined') ? activeTourSiteId : null; } catch (e) { t = null; }
+      return t || siteId;
+    }
+    function setPanoPose(side, pose) {
+      if (pose) pose = Object.assign({}, pose, { stop: currentStopId() });
+      PanoOverlay.setPose(side, pose);
+    }
+    // The camera position and heading of one photo: the photo's own values when it has them, else its location's.
+    function panoPoseOf(cfg, photo) {
+      photo = photo || {};
+      var pick = function (k) { return photo[k] != null ? photo[k] : (cfg ? cfg[k] : null); };
+      return { lat: pick('lat'), lng: pick('lng'), alt: pick('alt'), rel_alt: pick('rel_alt'), heading: photo.heading_offset != null ? photo.heading_offset : null };
+    }
+    // END PANO OVERLAY --------------------------------------------------------------------------------------------------
+
     var viewerL = new Marzipano.Viewer(document.getElementById('pano-left'));
+    PanoOverlay.attach('L', viewerL, document.getElementById('pano-left'));
+    PanoOverlay.load();
     var viewerR = null;
     var viewL = null, viewR = null;
     var defaultViewL = { yaw: 0, pitch: 0, fov: Math.PI / 4 };
@@ -2303,6 +3800,7 @@
         var slot = (locSlotsBySite[siteId] || {})[String(idx)];
         if (slot != null) locPhotoBySite[siteId] = slot;
         updateHeadingDialDisplay();
+        try { setPanoPose('L', (tsPhotos[idx] || {}).pose || null); } catch (e) { /* overlay */ }
         try { updateViewCone(); } catch (e) { /* the map may not be open yet */ }
       }
       // Only actually hits the network the first time this index is
@@ -2564,6 +4062,21 @@
             };
             drawClipped(cL, rectL, clipL);
             if (cR) drawClipped(cR, rectR, clipR);
+            // Photo overlays that are switched on go into the picture too, drawn at the export size.
+            var paintOverlay = function (side, v, rect, clip) {
+              if (!clip) return;
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect((clip.left - out.left) * scale, (clip.top - out.top) * scale,
+                       (clip.right - clip.left) * scale, (clip.bottom - clip.top) * scale);
+              ctx.clip();
+              ctx.translate((rect.left - out.left) * scale, (rect.top - out.top) * scale);
+              ctx.scale(scale, scale);
+              PanoOverlay.paint(side, ctx, v.stage().width(), v.stage().height(), k);
+              ctx.restore();
+            };
+            paintOverlay('L', viewerL, rectL, clipL);
+            if (cR) paintOverlay('R', viewerR, rectR, clipR);
             var name = buildFileName();
             // The pixels are copied into oc, so the viewer can go back to its normal size right away.
             restore();
@@ -3022,6 +4535,13 @@
         currentHeadingOffset = config.heading_offset || 0;
         headingIsKnown = config.heading_offset != null;
         updateHeadingDialDisplay();
+        (function () {
+          var p1 = config._pose_1 || (config.photos && config.photos[0] && config.photos[0].pose) || panoPoseOf(config, { heading_offset: config.heading_offset });
+          if (p1 && p1.alt == null && config.alt != null) p1.alt = config.alt;
+          if (p1 && p1.rel_alt == null && config.rel_alt != null) p1.rel_alt = config.rel_alt;
+          setPanoPose('L', p1);
+          setPanoPose('R', config._pose_2 || null);
+        })();
 
         var pageTitle = config._locName || config.label_1 ||
             (config.photos && config.photos[0] && config.photos[0].label) || rawSiteId;
@@ -3146,9 +4666,11 @@
           container.classList.add('curtain-mode');
           slider.style.display = 'block';
           viewerR = new Marzipano.Viewer(panelR);
+          PanoOverlay.attach('R', viewerR, panelR);
           setupCurtainSlider();
         } else {
           viewerR = new Marzipano.Viewer(panelR);
+          PanoOverlay.attach('R', viewerR, panelR);
         }
 
         defaultViewL = { yaw: config.yaw_1 || 0, pitch: config.pitch_1 || 0, fov: Math.PI / 4 };
@@ -3334,6 +4856,7 @@
             toView.setParameters(fromView.parameters());
             showingA = !showingA;
             (showingA ? sceneL : sceneB).switchTo();
+            setPanoPose('L', showingA ? config._pose_1 : config._pose_2);
             if (isRotating) viewerL.startMovement(autorotate);
             document.getElementById('label-left').innerText = showingA ? lbl1 : lbl2;
             toggleBtn.textContent = 'Show: ' + (showingA ? lbl2 : lbl1);
@@ -4431,6 +5954,7 @@
         label_1: fmtLocDateCond(A) || 'Photo A', label_2: fmtLocDateCond(B) || 'Photo B',
         hotspots_1: resolveLocationHotspots(cfg, A), hotspots_2: resolveLocationHotspots(cfg, B),
         heading_offset: A.heading_offset == null ? null : A.heading_offset,
+        _pose_1: panoPoseOf(cfg, A), _pose_2: panoPoseOf(cfg, B),
         _imgNameL: A.path || ('img' + (ia + 1)), _imgNameR: B.path || ('img' + (ib + 1)),
         _photoIndex: ia, _locSlots: { '1': ia, '2': ib },
         _locView: view, _locDates: locationDatesList(cfg), _locA: A.id, _locB: B.id,
@@ -4469,6 +5993,7 @@
           yaw_1: p.yaw || 0, pitch_1: p.pitch || 0, label_1: p.label || '',
           hotspots_1: resolveLocationHotspots(cfg, p),
           heading_offset: p.heading_offset == null ? null : p.heading_offset,
+          _pose_1: panoPoseOf(cfg, p),
           _unplacedLinks: p.heading_offset == null
               ? (cfg.hotspots || []).filter(function (h) { return h.category === 'link' && h.target; })
               : [],
@@ -4497,6 +6022,7 @@
           return {
             label: fmtLocDateCond(p), thumb_label: fmtLocDate(p.date) || p.label || '',
             heading_offset: p.heading_offset == null ? null : p.heading_offset,
+            pose: panoPoseOf(cfg, p),
             yaw: p.yaw || 0, pitch: p.pitch || 0, format: p.format || 'raw',
             levels: p.levels || [], mobile: p.mobile || 0, hotspots: resolveLocationHotspots(cfg, p),
             _img: p.path || ('img' + (storeIdx + 1)),
@@ -5824,6 +7350,11 @@
         });
         if (Object.keys(overlayLayers).length) {
           insetLayersControl = L.control.layers(null, overlayLayers, { collapsed: true }).addTo(siteMap);
+          // The 360 overlay layers can be linked to these by name, so one checkbox drives both views.
+          window.mapOverlayRegistry = overlayLayers;
+          siteMap.on('overlayadd', function (e) { try { PanoOverlay.mapToggled(e.name, true); } catch (x) { /* overlay engine not ready */ } });
+          siteMap.on('overlayremove', function (e) { try { PanoOverlay.mapToggled(e.name, false); } catch (x) { /* overlay engine not ready */ } });
+          try { PanoOverlay.syncFromMap(); } catch (x) { /* overlay engine not ready */ }
         }
       }
       try { addTerrainLayersToInset(); } catch (e) { console.error('Terrain layers', e); }
@@ -6707,6 +8238,7 @@
                                  // just whenever the dial happens to read zero
     function updateHeadingDialDisplay() {
       document.getElementById('heading-value-display').textContent = Math.round(currentHeadingOffset);
+      try { if (typeof PanoOverlay !== 'undefined' && PanoOverlay.setHeading) PanoOverlay.setHeading(currentEditSiteId(), currentHeadingOffset); } catch (e) { /* overlay must never break the dial */ }
       if (window.__hdgSync) setTimeout(window.__hdgSync, 0);
     }
     function currentEditSiteId() {
@@ -8080,6 +9612,7 @@
       }
 
       function showFlatStop(sid, config, fallbackLabel) {
+        setPanoPose('L', null);
         var label = tourStopLabel(sid, fallbackLabel, config.label);
         document.getElementById('flat-stop-caption-text').textContent = label;
         document.getElementById('label-left').innerText = label;
@@ -8529,6 +10062,7 @@
           currentHeadingOffset = cached.heading || 0;
           headingIsKnown = !!cached.headingKnown;
           updateHeadingDialDisplay();
+          setPanoPose('L', cached.pose || null);
           mapToggleBtn.style.display = cached.hasMap ? 'inline-block' : 'none';
           hotspotsToggleBtn.style.display = cached.hasHotspots ? 'inline-block' : 'none';
           refreshHotspotList();
@@ -8623,6 +10157,8 @@
           currentHeadingOffset = config.heading_offset || 0;
           headingIsKnown = config.heading_offset != null;
           updateHeadingDialDisplay();
+          var stopPose = panoPoseOf(config, { heading_offset: config.heading_offset });
+          setPanoPose('L', stopPose);
 
           // Cache the built scene itself, not just its config, so
           // revisiting this stop later is an instant switchTo() with
@@ -8631,7 +10167,7 @@
           sceneCache[sid] = {
             scene: scene, view: viewL, defaultView: defaultViewL, upgrade: stopUpgrade,
             label: resolvedLabel, pinStyle: config.pin_style, heading: config.heading_offset || 0,
-            headingKnown: config.heading_offset != null,
+            headingKnown: config.heading_offset != null, pose: stopPose,
             // A flat stop force-hides both these buttons (see
             // showFlatStop) and the cache-hit branch above didn't
             // restore them, so a previously-visited stop's map or
