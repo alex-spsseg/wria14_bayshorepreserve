@@ -2,14 +2,34 @@
   "camera_height": 1.7,
   "overlays": [
     {
-      "label": "Lag9n",
-      "url": "overlays/lag9n.geojson",
+      "label": "Test Polygon",
+      "url": "overlays/test_polygon_dji_20261105110721_0018_d.geojson",
       "color": "#00e5ff",
       "fill": 0.25,
       "width": 3,
       "max_dist": 1000,
       "z_offset": 0,
-      "default_on": true
+      "default_on": true,
+      "stops": [
+        "dji_20261105110721_0018_d"
+      ],
+      "labels": false
+    },
+    {
+      "label": "Tax Parcels",
+      "url": "overlays/tax_parcels.geojson",
+      "color": "#ffcc00",
+      "fill": 0.25,
+      "width": 3,
+      "max_dist": 1000,
+      "z_offset": 0,
+      "default_on": true,
+      "stops": [
+        "dji_20261105110721_0018_d",
+        "dji_20261105111509_0024_d"
+      ],
+      "labels": false,
+      "map_link": "Parcel Boundaries"
     }
   ]
 }

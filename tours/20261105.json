@@ -652,6 +652,14 @@
   "basemap_url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
   "overlays": [
     {
+      "label": "Parcel Boundaries",
+      "url": "https://gis.masoncountywa.gov/arcgis/rest/services/MasonCoSite/TaxParcels/MapServer/0",
+      "opacity": 1.0,
+      "default_on": false,
+      "type": "feature",
+      "popup": false
+    },
+    {
       "label": "Ortho (11/05/2026)",
       "url": "https://pub-353f11c65ad24593965c8c21cad10455.r2.dev/rasters/clt_bayshorepreserve_20261105_plus3p5ft_ortho_2026_11_05/{z}/{x}/{y}.webp",
       "opacity": 1.0,
