@@ -573,6 +573,8 @@
     #overlay-panel .ov-live button, #overlay-edit-host .ov-live button { flex:1; background:#1b3f95; color:#fff; border:1px solid #019fc4; border-radius:4px; padding:5px; cursor:pointer; font-size:12px; }
     #overlay-panel .ov-live button.go, #overlay-edit-host .ov-live button.go { background:#2e9e4f; border-color:#2e9e4f; font-weight:bold; }
     #overlay-panel .ov-help, #overlay-edit-host .ov-help { font-size:12px; color:#ffe27a; margin-top:6px; line-height:1.35; }
+    #overlay-panel .ov-savebar, #overlay-edit-host .ov-savebar { position:sticky; bottom:-10px; z-index:5; background:#0b1730; border-top:1px solid #019fc4; margin:6px -10px -10px; padding:6px 10px 10px; }
+    #overlay-panel .ov-savebar .ov-save, #overlay-edit-host .ov-savebar .ov-save { margin-top:0; }
     #overlay-panel .ov-save, #overlay-edit-host .ov-save { width:100%; background:#2e9e4f; color:#fff; border:0; border-radius:6px; padding:9px; font-size:14px; font-weight:bold; cursor:pointer; margin-top:6px; }
     #overlay-panel .ov-linkbtn, #overlay-edit-host .ov-linkbtn { background:none; border:0; color:#9ff3ff; cursor:pointer; font-size:12px; text-decoration:underline; padding:2px 4px; }
     #overlay-panel .ov-feat-top .nm, #overlay-edit-host .ov-feat-top .nm { flex:1; min-width:0; }
@@ -1353,7 +1355,7 @@
 </head>
 <body>
 
-  <div id="build-timestamp">Built 2026-12-04 18:48:19</div>
+  <div id="build-timestamp">Built 2026-12-04 18:58:40</div>
 
   <div id="status-banner"></div>
 
@@ -3028,9 +3030,10 @@
         var clash = layers.some(function (l) { return l.url === url && !l._drawn; });
         if (clash && !(editing && editing.url === url)) { say('A saved layer already uses that name. Press Edit on it, or choose another layer name.'); return; }
         say('Saving...');
+        var savedLink = mapLinkFor() || (editing && editing.map_link) || null;
         fetch('/__save_pano_overlay', { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: file, label: label, color: (drawn[0].properties && drawn[0].properties.stroke) || '#00e5ff', stops: stopsUsed,
-                                 replace_url: editing && editing.url !== url ? editing.url : null, map_link: mapLinkFor(), geojson: exportFC() }) })
+                                 replace_url: editing && editing.url !== url ? editing.url : null, map_link: savedLink, geojson: exportFC() }) })
           .then(function (r) { if (!r.ok) throw new Error('server said ' + r.status); return r.json(); })
           .then(function (j) {
             // The shapes now live in the saved layer: clear the editable list and show the saved copy in its place.
@@ -3038,7 +3041,7 @@
             layers.slice().forEach(function (l) { if (gone.indexOf(l.url) >= 0) layers.splice(layers.indexOf(l), 1); });
             drawn = []; cur = []; kindCount = {}; editing = null; saveNameVal = 'Drawing'; saveScopeVal = 'this'; selectedProps = null; hidePopup();
             rebuildDrawn();
-            addLayer({ label: label, url: j.url, color: '#00e5ff', fill: 0.25, width: 3, max_dist: 1000, z_offset: 0, default_on: true, stops: stopsUsed || undefined, map_link: mapLinkFor() || undefined })
+            addLayer({ label: label, url: j.url, color: '#00e5ff', fill: 0.25, width: 3, max_dist: 1000, z_offset: 0, default_on: true, stops: stopsUsed || undefined, map_link: savedLink || undefined })
               .then(function () { buildPanel(); say('Saved "' + label + '" (' + (stopsUsed ? stopsUsed.join(', ') : 'all stops') + '). Press Edit on the layer to change it. Publish the repo to share it.'); });
           })
           .catch(function (e) { say('Save to tour failed: ' + e.message); });
@@ -3466,9 +3469,13 @@
             if (sc.value === 'pick') { if (!pickStops.length && pending.L) pickStops = [pending.L.stop]; drawPick(); }
           });
           if (saveScopeVal === 'pick') drawPick();
-          var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'ov-save'; sb.textContent = editing ? 'Save changes to "' + editing.label + '"' : 'Save to tour';
+          var bar = document.createElement('div'); bar.className = 'ov-savebar';
+          var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'ov-save';
+          var nShapes = drawn.length;
+          sb.textContent = (editing ? 'Save changes to "' + editing.label + '"' : 'Save to tour') + (nShapes ? ' (' + nShapes + ' shape' + (nShapes === 1 ? '' : 's') + ')' : '');
+          if (!nShapes) { sb.disabled = true; sb.style.opacity = '0.5'; sb.style.cursor = 'default'; }
           sb.addEventListener('click', function () { saveToTour(nb, sc.value); });
-          vc.appendChild(sb);
+          bar.appendChild(sb); host.appendChild(bar);
         }
       }
       // Saved layers, file tools and settings, below the drawing steps
@@ -3660,9 +3667,6 @@
           var og = document.getElementById('overlay-group'); if (og && og.style.display !== '') og.style.display = '';
           if (esc) esc.scrollTop = st0;
           buildLowerSections(body, here, false, true);
-          var nt = document.createElement('div'); nt.className = 'ov-help'; nt.textContent = 'Draw, edit and save shapes in Editing tools, Overlays tab.';
-          body.appendChild(nt);
-          btnRow([['Open Overlays tab', function () { var tb = document.querySelector('.edit-tab[data-tab="overlay-group"]'); if (tb) tb.click(); }]], body);
         } else {
           buildLowerSections(body, here, false, true);
         }
@@ -4189,7 +4193,8 @@
         controls: '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
         bookmarks: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
         about: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>',
-        views: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg>'
+        views: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg>',
+        layers: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>'
       };
 
       var STAGES = {
@@ -4243,6 +4248,16 @@
           '<circle cx="28" cy="99" r="3.5" fill="#2c4a86"/><rect x="40" y="97" width="70" height="4" rx="2" fill="#2c4a86"/>' +
           '<circle cx="28" cy="115" r="3.5" fill="#2c4a86"/><rect x="40" y="113" width="90" height="4" rx="2" fill="#2c4a86"/>' +
           '<g class="hp-stepper"><circle cx="28" cy="51" r="3.5" fill="#019fc4"/><rect x="40" y="49" width="96" height="4" rx="2" fill="#019fc4"/></g>' +
+          '</svg>',
+        layers:
+          '<svg viewBox="0 0 320 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<rect width="320" height="124" fill="#16294f"/>' +
+          '<path d="M0 90 L50 62 L96 82 L150 54 L210 84 L262 60 L320 80 L320 124 L0 124 Z" fill="#0e1b33" opacity="0.8"/>' +
+          '<path class="hp-layer-a" d="M52 96 L96 66 L150 72 L170 98 L110 108 Z" fill="#00e5ff" fill-opacity="0.28" stroke="#00e5ff" stroke-width="2"/>' +
+          '<rect x="186" y="14" width="124" height="88" rx="8" fill="#0e1b33" stroke="#019fc4" stroke-width="1.5"/>' +
+          '<rect x="198" y="26" width="10" height="10" rx="2" fill="#019fc4"/><rect x="214" y="28" width="62" height="6" rx="3" fill="#2c4a86"/>' +
+          '<rect x="198" y="46" width="10" height="10" rx="2" fill="#019fc4"/><rect x="214" y="48" width="48" height="6" rx="3" fill="#2c4a86"/>' +
+          '<rect x="198" y="72" width="100" height="5" rx="2.5" fill="#2c4a86"/><circle cx="276" cy="74.5" r="6" fill="#019fc4"/>' +
           '</svg>',
         controls:
           '<div class="hp-chips">' +
@@ -4385,6 +4400,28 @@
                 (helpTouch ? '' : MAP_HELP_ITEMS.grip) +
                 (isShown('site-map-flow-btn') ? MAP_HELP_ITEMS.flow : '') +
               '</ul>'
+          });
+        }
+
+        // Photo overlays: only when this tour has overlay layers (the Overlays button is added once they load).
+        var hasOverlays = isShown('overlay-btn');
+        try { if (!hasOverlays && window.PanoOverlay && PanoOverlay._layers && PanoOverlay._layers.length) hasOverlays = true; } catch (e) { /* ignore */ }
+        if (hasOverlays) {
+          var ICO_CHECK = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>';
+          var ICO_TAG = '<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="8" cy="8" r="1.5"/></svg>';
+          var ICO_FADE = '<svg viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="15" cy="12" r="3"/></svg>';
+          out.push({
+            title: 'Photo overlays',
+            icon: STEP_ICONS.layers,
+            stage: STAGES.layers,
+            body:
+              '<p><b>Overlays</b> in the control bar opens the layers drawn on this photo, such as parcel boundaries, shapes and notes. They line up with the scene and follow it as you look around.</p>' +
+              '<ul class="hp-list">' +
+                mapIco(ICO_CHECK, '<b>Checkbox:</b> Turns a layer on or off.') +
+                mapIco(ICO_TAG, '<b>Labels:</b> Shows or hides the names and measurements on a layer.') +
+                mapIco(ICO_FADE, '<b>Opacity:</b> Fades the layers so you can see the photo beneath.') +
+              '</ul>' +
+              '<p>Some layers only appear at the stops where they apply.</p>'
           });
         }
 
